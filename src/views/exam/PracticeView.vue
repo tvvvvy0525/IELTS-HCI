@@ -14,7 +14,10 @@
       <div id="divider"></div>
 
       <section class="pane" id="right" @mouseup="onMouseUp" @click="onPaneClick">
-        <div class="group" v-for="group in examData?.questionGroups" :key="group.groupId" v-html="group.bodyHtml || group.leadHtml"></div>
+        <template v-if="examData?.questionGroups?.length">
+          <div class="group" v-for="group in examData.questionGroups" :key="group.groupId" v-html="getQuestionGroupHtml(group)"></div>
+        </template>
+        <div v-else-if="examData?.meta?.questionIntroHtml" class="group" v-html="examData.meta.questionIntroHtml"></div>
       </section>
     </div>
 
@@ -292,6 +295,10 @@ const nextActions = computed(() => ([
     to: isMockMode() ? getNextMockRoute() : '/exam/listening',
   },
 ]))
+
+function getQuestionGroupHtml(group) {
+  return group?.bodyHtml || group?.leadHtml || examData.value?.meta?.questionIntroHtml || ''
+}
 
 function getReadingExamCache() {
   if (typeof window === 'undefined') return {}
