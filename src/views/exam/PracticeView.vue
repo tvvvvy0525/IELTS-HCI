@@ -14,7 +14,7 @@
       <div id="divider"></div>
 
       <section class="pane" id="right" @mouseup="onMouseUp" @click="onPaneClick">
-        <div class="group" v-for="group in examData?.questionGroups" :key="group.groupId" v-html="group.bodyHtml"></div>
+        <div class="group" v-for="group in examData?.questionGroups" :key="group.groupId" v-html="group.bodyHtml || group.leadHtml"></div>
       </section>
     </div>
 
