@@ -103,10 +103,10 @@ async function generateAndStart() {
         return { subject: 'listening', id, path: item.path, title: item.title, label: `听力 ${cat}` }
       }
 
-      tasks.push(getListeningTask('P1', 'listening-p1-72', '/Users/tiffany/code/Ielts-HCI/generated/IELTS Listening/P1/72. P1 Film club/72. P1 Film club.html', 'Film club'))
-      tasks.push(getListeningTask('P2', 'listening-p2-23', '/Users/tiffany/code/Ielts-HCI/generated/IELTS Listening/P2/23. P2 Red Rock Bay/23. P2 Red Rock Bay.html', 'Red Rock Bay'))
-      tasks.push(getListeningTask('P3', 'listening-p3-86', '/Users/tiffany/code/Ielts-HCI/generated/IELTS Listening/P3/86. P3 Australian Aboriginal Rock Art/86. P3 Australian Aboriginal Rock Art.html', 'Australian Aboriginal Rock Art'))
-      tasks.push(getListeningTask('P4', 'listening-p4-65', '/Users/tiffany/code/Ielts-HCI/generated/IELTS Listening/P4/65. P4 Birds in New Zealand/65. P4 Birds in New Zealand.html', 'Birds in New Zealand'))
+      tasks.push(getListeningTask('P1', 'listening-p1-72', '/generated/IELTS Listening/P1/高频/72. P1 Film club/72. P1 Film club.html', 'Film club'))
+      tasks.push(getListeningTask('P2', 'listening-p2-23', '/generated/IELTS Listening/P2/次高频/23. P2 Stanley Island/23. P2 Stanley Island.html', 'Stanley Island'))
+      tasks.push(getListeningTask('P3', 'listening-p3-86', '/generated/IELTS Listening/P3/高频/86. P3 Dolphin Presentation/86. P3 Dolphin Presentation.html', 'Dolphin Presentation'))
+      tasks.push(getListeningTask('P4', 'listening-p4-65', '/generated/IELTS Listening/P4/高频/65. P4 Life on the International Space Station/65. P4 Life on the International Space Station.html', 'Life on the International Space Station'))
     }
 
     // 3. 写作组卷 (Task1, Task2 各一篇)

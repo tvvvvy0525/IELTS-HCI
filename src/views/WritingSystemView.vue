@@ -203,13 +203,28 @@
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+        <!-- Question Prompt -->
+        <div class="card" style="padding: 20px; background: var(--surface); border: 1px solid var(--border);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 style="margin: 0; color: var(--accent);">题目</h3>
+            <span style="font-size: 12px; color: var(--text-muted);">{{ currentQuestion?.type || currentQuestion?.topic || 'Writing' }}</span>
+          </div>
+          <p style="white-space: pre-wrap; line-height: 1.7; color: var(--text-main); margin: 0;">{{ currentQuestionPrompt }}</p>
+          <img v-if="currentQuestion?.image" :src="currentQuestion.image" style="max-width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; margin-top: 16px; border: 1px solid var(--border); background: white;">
+        </div>
+
         <!-- Card 1: Official Exemplar -->
         <div class="card" style="padding: 20px; background: var(--surface-hover); border: 1px solid var(--border);">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
             <h3 style="margin: 0; color: var(--accent);">官方范文</h3>
             <span style="font-size: 12px; color: var(--text-muted);">标准参考</span>
           </div>
-          <div class="exemplar-content" style="font-size: 14px; line-height: 1.6; color: var(--text-secondary); max-height: 500px; overflow-y: auto;">
+          <div
+            class="exemplar-content exemplar-lookup-surface"
+            style="font-size: 14px; line-height: 1.6; color: var(--text-secondary); max-height: 500px; overflow-y: auto;"
+            @mousemove="handleExemplarMouseMove"
+            @mouseleave="handleExemplarMouseLeave"
+          >
             <div v-if="currentQuestion?.exemplar" v-html="renderEssayParagraphs(currentQuestion.exemplar)"></div>
             <div v-else style="color: var(--text-muted); font-style: italic;">暂无官方范文</div>
           </div>
@@ -224,7 +239,12 @@
               <button class="ghost-btn" style="padding: 2px 8px; font-size: 12px;" @click="goToPractice(firstPractice.id)">对比查看</button>
             </div>
           </div>
-          <div class="exemplar-content" style="font-size: 14px; line-height: 1.6; color: var(--text-secondary); max-height: 500px; overflow-y: auto;">
+          <div
+            class="exemplar-content exemplar-lookup-surface"
+            style="font-size: 14px; line-height: 1.6; color: var(--text-secondary); max-height: 500px; overflow-y: auto;"
+            @mousemove="handleExemplarMouseMove"
+            @mouseleave="handleExemplarMouseLeave"
+          >
             <div v-if="firstPractice?.sampleEssay" v-html="renderMarkdown(firstPractice.sampleEssay)"></div>
             <div v-else-if="firstPractice" style="color: var(--text-muted); font-style: italic;">
               该次练笔未生成范文。
@@ -245,7 +265,13 @@
               <button v-if="myExemplar" class="ghost-btn" style="padding: 2px 8px; font-size: 12px; color: var(--error); border-color: var(--error);" @click="deleteMyExemplar">删除</button>
             </div>
           </div>
-          <div class="exemplar-content" style="font-size: 14px; line-height: 1.6; color: var(--text-secondary); max-height: 500px; overflow-y: auto;">
+          <div
+            class="exemplar-content"
+            :class="{ 'exemplar-lookup-surface': !isEditingMyExemplar }"
+            style="font-size: 14px; line-height: 1.6; color: var(--text-secondary); max-height: 500px; overflow-y: auto;"
+            @mousemove="!isEditingMyExemplar && handleExemplarMouseMove($event)"
+            @mouseleave="!isEditingMyExemplar && handleExemplarMouseLeave()"
+          >
             <div v-if="!isEditingMyExemplar">
               <div v-if="myExemplar" v-html="renderEssayParagraphs(myExemplar)"></div>
               <div v-else style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100px; color: var(--text-muted);">
@@ -410,6 +436,34 @@
     </div>
   </div>
 
+  <!-- 范文库查词气泡 -->
+  <div
+    v-if="showWordPopover"
+    :style="popoverStyle"
+    class="word-selector-popover"
+    style="max-width: 300px; font-family: inherit;"
+    @mouseenter="isMousingOverPopover = true"
+    @mouseleave="isMousingOverPopover = false; clearHoverState()"
+  >
+    <div class="popover-word-title">
+      {{ selectedWord }}
+    </div>
+    <p class="popover-meaning">
+      <span v-if="wordInfo.pos" class="popover-pos">{{ wordInfo.pos }}</span>
+      <span>{{ wordInfo.meaning }}</span>
+    </p>
+    <div class="popover-actions">
+      <button
+        class="popover-btn"
+        @click="addSelectedWordToNotebook"
+        :disabled="isWordLoading"
+        :style="{ opacity: isWordLoading ? 0.6 : 1, cursor: isWordLoading ? 'not-allowed' : 'pointer' }"
+      >
+        加入生词本
+      </button>
+    </div>
+  </div>
+
   <!-- 查看大图模态框 -->
   <div v-if="showLargeImage" class="lightbox-modal" @click="showLargeImage = false">
     <div class="lightbox-content" @click.stop>
@@ -452,6 +506,8 @@ import {
 import { getFeedbackList } from '../utils/writingFeedback.js'
 import { buildWritingFeedbackRoute } from '../utils/writingProgress.js'
 import { task1Exemplars, task2Exemplars } from '../utils/writingExemplars.js'
+import { lookupWordInContext } from '../utils/localDictionary.js'
+import { vocabularyStore } from '../utils/vocabularyStore.js'
 import { marked } from 'marked'
 
 const route = useRoute()
@@ -485,6 +541,15 @@ onMounted(() => {
 
 const showExemplarModal = ref(false) // 保留，以防万一
 const currentQuestion = ref(null)
+const showWordPopover = ref(false)
+const popoverStyle = ref({ top: '0px', left: '0px' })
+const selectedWord = ref('')
+const currentHoverWord = ref('')
+const isMousingOverPopover = ref(false)
+const wordInfo = ref({ pos: '', meaning: '', example: '' })
+const isWordLoading = ref(false)
+let hoverTimer = null
+let hideTimer = null
 
 function loadWritingMode() {
   if (typeof window === 'undefined') return 'beginner'
@@ -512,6 +577,10 @@ const firstPractice = computed(() => {
     ...first,
     sampleEssay: fb ? fb.sampleEssay : null
   }
+})
+
+const currentQuestionPrompt = computed(() => {
+  return currentQuestion.value?.prompt || currentQuestion.value?.question || '暂无题目内容'
 })
 
 function goToPractice(id) {
@@ -552,6 +621,172 @@ function formatDate(dateStr) {
   if (!dateStr) return ''
   const date = new Date(dateStr)
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+function handleExemplarMouseMove(e) {
+  if (isMousingOverPopover.value) return
+
+  const result = extractWordAtPoint(e)
+
+  if (result) {
+    clearTimeout(hideTimer)
+    const { word, range, sentence } = result
+
+    if (word !== currentHoverWord.value) {
+      currentHoverWord.value = word
+      applyHighlight(range)
+
+      clearTimeout(hoverTimer)
+      showWordPopover.value = false
+
+      hoverTimer = setTimeout(async () => {
+        selectedWord.value = word
+        showPopoverAtRange(range)
+
+        isWordLoading.value = true
+        wordInfo.value = { pos: '', meaning: '正在查询本地词典释义...', example: '' }
+        try {
+          const info = await lookupWordInContext(word, sentence)
+          wordInfo.value = info
+        } catch (err) {
+          wordInfo.value = { pos: '-', meaning: '查词失败: ' + err.message, example: '' }
+        } finally {
+          isWordLoading.value = false
+        }
+      }, 700)
+    }
+  } else {
+    clearTimeout(hoverTimer)
+
+    if (showWordPopover.value) {
+      clearTimeout(hideTimer)
+      hideTimer = setTimeout(() => {
+        if (!isMousingOverPopover.value) {
+          clearHoverState()
+        }
+      }, 300)
+    } else {
+      clearHoverState()
+    }
+  }
+}
+
+function handleExemplarMouseLeave() {
+  clearTimeout(hoverTimer)
+  if (showWordPopover.value) {
+    clearTimeout(hideTimer)
+    hideTimer = setTimeout(() => {
+      if (!isMousingOverPopover.value) {
+        clearHoverState()
+      }
+    }, 300)
+  } else {
+    clearHoverState()
+  }
+}
+
+function extractWordAtPoint(e) {
+  let range
+  if (document.caretRangeFromPoint) {
+    range = document.caretRangeFromPoint(e.clientX, e.clientY)
+  } else if (document.caretPositionFromPoint) {
+    const pos = document.caretPositionFromPoint(e.clientX, e.clientY)
+    if (pos) {
+      range = document.createRange()
+      range.setStart(pos.offsetNode, pos.offset)
+      range.setEnd(pos.offsetNode, pos.offset)
+    }
+  }
+
+  if (range && range.startContainer.nodeType === Node.TEXT_NODE) {
+    const textNode = range.startContainer
+    const offset = range.startOffset
+    const text = textNode.textContent
+
+    let start = offset
+    while (start > 0 && /[a-zA-Z]/.test(text[start - 1])) {
+      start--
+    }
+
+    let end = offset
+    while (end < text.length && /[a-zA-Z]/.test(text[end])) {
+      end++
+    }
+
+    const word = text.slice(start, end).trim()
+
+    if (word.length >= 2 && /^[a-zA-Z]+$/.test(word)) {
+      const wordRange = document.createRange()
+      wordRange.setStart(textNode, start)
+      wordRange.setEnd(textNode, end)
+
+      let sentenceStart = offset
+      while (sentenceStart > 0 && !/[.!?\n]/.test(text[sentenceStart - 1])) {
+        sentenceStart--
+      }
+
+      let sentenceEnd = offset
+      while (sentenceEnd < text.length && !/[.!?\n]/.test(text[sentenceEnd])) {
+        sentenceEnd++
+      }
+
+      const sentence = text.slice(sentenceStart, sentenceEnd).trim()
+
+      return { word, range: wordRange, sentence }
+    }
+  }
+  return null
+}
+
+function applyHighlight(range) {
+  if (typeof CSS !== 'undefined' && CSS.highlights) {
+    const highlight = new Highlight(range)
+    CSS.highlights.set('word-hover', highlight)
+  }
+}
+
+function clearHoverState() {
+  currentHoverWord.value = ''
+  clearTimeout(hoverTimer)
+  showWordPopover.value = false
+  if (typeof CSS !== 'undefined' && CSS.highlights) {
+    CSS.highlights.delete('word-hover')
+  }
+}
+
+function showPopoverAtRange(range) {
+  const rect = range.getBoundingClientRect()
+  showWordPopover.value = true
+  popoverStyle.value = {
+    top: `${rect.top + window.scrollY - 36}px`,
+    left: `${rect.left + window.scrollX + rect.width / 2}px`,
+    transform: 'translateX(-50%)',
+    position: 'absolute',
+    zIndex: 10000,
+  }
+}
+
+function addSelectedWordToNotebook() {
+  if (!selectedWord.value) return
+
+  const cleanedWord = selectedWord.value.replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g, '')
+
+  if (!cleanedWord) {
+    alert('未选中有意义的单词！')
+    return
+  }
+
+  vocabularyStore.addCustomWord({
+    word: cleanedWord,
+    pos: wordInfo.value.pos || 'n.',
+    meaning: wordInfo.value.meaning || '划词添加',
+    example: wordInfo.value.example || '',
+    topic: '写作范文',
+  })
+
+  alert(`已将 "${cleanedWord}" 加入生词本！`)
+  showWordPopover.value = false
+  window.getSelection().removeAllRanges()
 }
 function toggleExemplar() {
   showExemplar.value = !showExemplar.value
@@ -1137,6 +1372,9 @@ watch(
 onBeforeUnmount(() => {
   pauseTimer()
   clearTimeout(autosaveTimer)
+  clearTimeout(hoverTimer)
+  clearTimeout(hideTimer)
+  clearHoverState()
   if (current.value.content.trim() || current.value.prompt.trim()) {
     saveDraft(false)
   }
@@ -1144,6 +1382,90 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+::highlight(word-hover) {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+
+.word-selector-popover {
+  position: absolute;
+  background: #ffffff;
+  color: #172033;
+  padding: 12px;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16), 0 3px 10px rgba(15, 23, 42, 0.08);
+  z-index: 10000;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 220px;
+}
+
+.word-selector-popover::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: #ffffff transparent;
+  display: block;
+  width: 0;
+}
+
+.popover-word-title {
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.popover-meaning {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: #334155;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.popover-pos {
+  flex: 0 0 auto;
+  color: #2563eb;
+  font-weight: 760;
+}
+
+.popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.word-selector-popover .popover-btn {
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.word-selector-popover .popover-btn:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.exemplar-lookup-surface {
+  cursor: text;
+}
+
 .writing-page {
   position: fixed;
   top: 0;

@@ -391,27 +391,26 @@
       @mouseenter="isMousingOverPopover = true"
       @mouseleave="isMousingOverPopover = false; clearHoverState()"
     >
-      <!-- 单词与词性 -->
-      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; border-bottom: 1px solid #475569; padding-bottom: 4px; gap: 12px;">
-        <strong style="font-size: 1.1rem; color: #f8fafc;">{{ selectedWord }}</strong>
-        <span v-if="aiWordInfo.pos" style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">{{ aiWordInfo.pos }}</span>
+      <!-- 单词 -->
+      <div class="popover-word-title">
+        {{ selectedWord }}
       </div>
       
       <!-- 释义 -->
-      <p style="margin: 6px 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.4;">
-        {{ aiWordInfo.meaning }}
+      <p class="popover-meaning">
+        <span v-if="wordInfo.pos" class="popover-pos">{{ wordInfo.pos }}</span>
+        <span>{{ wordInfo.meaning }}</span>
       </p>
       
       <!-- 操作按钮 -->
-      <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+      <div class="popover-actions">
         <button 
           class="popover-btn" 
           @click="addSelectedWordToNotebook"
-          :disabled="isAiLoading"
-          style="padding: 3px 8px; font-size: 0.8rem; background: #38bdf8; color: #0f172a; border-radius: 4px; font-weight: 600; cursor: pointer;"
-          :style="{ opacity: isAiLoading ? 0.6 : 1, cursor: isAiLoading ? 'not-allowed' : 'pointer' }"
+          :disabled="isWordLoading"
+          :style="{ opacity: isWordLoading ? 0.6 : 1, cursor: isWordLoading ? 'not-allowed' : 'pointer' }"
         >
-          <span style="margin-right: 2px;">+</span>加入生词本
+          加入生词本
         </button>
       </div>
     </div>
@@ -445,7 +444,8 @@ import {
   upsertFeedbackById,
 } from '../utils/writingFeedback.js'
 import { getAiSettings, setAiSettings, AI_SETTINGS_UPDATED_EVENT } from '../utils/writingAiSettings.js'
-import { autoGradeWriting, autoGenerateSampleEssay, explainWordInContext } from '../utils/writingAiClient.js'
+import { autoGradeWriting, autoGenerateSampleEssay } from '../utils/writingAiClient.js'
+import { lookupWordInContext } from '../utils/localDictionary.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -473,8 +473,8 @@ let hoverTimer = null
 let hideTimer = null
 const currentHoverWord = ref('')
 const isMousingOverPopover = ref(false)
-const aiWordInfo = ref({ pos: '', meaning: '', example: '' })
-const isAiLoading = ref(false)
+const wordInfo = ref({ pos: '', meaning: '', example: '' })
+const isWordLoading = ref(false)
 
 function handleMouseMove(e) {
   if (isMousingOverPopover.value) return
@@ -496,16 +496,16 @@ function handleMouseMove(e) {
         selectedWord.value = word
         showPopoverAtRange(range)
         
-        // 触发 AI 查词
-        isAiLoading.value = true
-        aiWordInfo.value = { pos: '', meaning: '正在通过 AI 解析语境释义...', example: '' }
+        // 触发本地词典查词
+        isWordLoading.value = true
+        wordInfo.value = { pos: '', meaning: '正在查询本地词典释义...', example: '' }
         try {
-          const info = await explainWordInContext(word, sentence)
-          aiWordInfo.value = info
+          const info = await lookupWordInContext(word, sentence)
+          wordInfo.value = info
         } catch (err) {
-          aiWordInfo.value = { pos: '-', meaning: '解析失败: ' + err.message, example: '' }
+          wordInfo.value = { pos: '-', meaning: '查词失败: ' + err.message, example: '' }
         } finally {
-          isAiLoading.value = false
+          isWordLoading.value = false
         }
       }, 1000)
     }
@@ -633,9 +633,9 @@ function addSelectedWordToNotebook() {
   
   vocabularyStore.addCustomWord({
     word: cleanedWord,
-    pos: aiWordInfo.value.pos || 'n.',
-    meaning: aiWordInfo.value.meaning || '划词添加',
-    example: aiWordInfo.value.example || '',
+    pos: wordInfo.value.pos || 'n.',
+    meaning: wordInfo.value.meaning || '划词添加',
+    example: wordInfo.value.example || '',
     topic: '写作反馈'
   })
   
@@ -1234,44 +1234,77 @@ onUnmounted(() => {
 
 .word-selector-popover {
   position: absolute;
-  background: #1e293b;
-  color: white;
-  padding: 5px 10px;
-  border-radius: 6px;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  background: #ffffff;
+  color: #172033;
+  padding: 12px;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16), 0 3px 10px rgba(15, 23, 42, 0.08);
   z-index: 10000;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
+  min-width: 220px;
 }
 
 .word-selector-popover::after {
   content: '';
   position: absolute;
-  bottom: -4px;
+  bottom: -6px;
   left: 50%;
   transform: translateX(-50%);
-  border-width: 4px 4px 0;
+  border-width: 6px 6px 0;
   border-style: solid;
-  border-color: #1e293b transparent;
+  border-color: #ffffff transparent;
   display: block;
   width: 0;
 }
 
+.popover-word-title {
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.popover-meaning {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: #334155;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.popover-pos {
+  flex: 0 0 auto;
+  color: #2563eb;
+  font-weight: 760;
+}
+
+.popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
 .word-selector-popover .popover-btn {
-  background: none;
-  border: none;
-  color: white;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
   cursor: pointer;
   display: flex;
   align-items: center;
-  padding: 2px 4px;
+  padding: 4px 9px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .word-selector-popover .popover-btn:hover {
-  color: #60a5fa; /* 使用亮蓝色作为 hover 效果 */
+  background: #dbeafe;
+  border-color: #93c5fd;
 }
 
 .writing-page {

@@ -88,6 +88,9 @@
                 <button v-if="record.subject === 'reading' || record.subject === 'listening'" class="action-btn ghost-btn" type="button" @click="viewExplanation(record)" style="padding: 4px 8px; font-size: 0.82rem;">
                   查看解析
                 </button>
+                <button class="action-btn ghost-btn delete-btn" type="button" @click="removeRecord(record)" style="padding: 4px 8px; font-size: 0.82rem;">
+                  删除
+                </button>
               </div>
             </td>
           </tr>
@@ -133,6 +136,7 @@ import { saveReadingDraftState } from '../utils/readingDraftState.js'
 import {
   EXAM_HISTORY_UPDATED_EVENT,
   clearExamHistory,
+  deleteExamRecord,
   getExamHistory,
   seedMockExamHistory,
 } from '../utils/examHistory.js'
@@ -263,6 +267,13 @@ function seedRecords() {
 
 function clearRecords() {
   clearExamHistory()
+  refreshHistory()
+}
+
+function removeRecord(record) {
+  const confirmMessage = `确定要删除这条${subjectLabel(record.subject)}练习记录吗？删除后将不再计入正确率统计。`
+  if (!window.confirm(confirmMessage)) return
+  deleteExamRecord(record)
   refreshHistory()
 }
 
@@ -424,6 +435,15 @@ onUnmounted(() => {
 
 .action-btn {
   white-space: nowrap;
+}
+
+.delete-btn {
+  color: var(--danger, #dc3545);
+  border-color: rgba(220, 53, 69, 0.24);
+}
+
+.delete-btn:hover {
+  background: rgba(220, 53, 69, 0.08);
 }
 
 @media (max-width: 860px) {

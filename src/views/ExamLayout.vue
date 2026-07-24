@@ -96,6 +96,18 @@
           练习记录
         </RouterLink>
 
+        <RouterLink to="/exam/notes" class="nav-item">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16v16H4z"/>
+              <path d="M8 8h8"/>
+              <path d="M8 12h8"/>
+              <path d="M8 16h5"/>
+            </svg>
+          </span>
+          笔记库
+        </RouterLink>
+
         <RouterLink to="/exam/intro" class="nav-item" :class="{ 'sidebar-pulse': isPulsing }">
           <span class="nav-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -183,6 +195,7 @@ const routeTitleMap = {
   'exam-writing': '写作练习',
   'exam-speaking': '口语练习',
   'exam-history': '练习记录',
+  'exam-notes': '笔记库',
   'exam-intro': '雅思入门',
   'exam-tools': '备考工具',
   'exam-settings': '系统设置',

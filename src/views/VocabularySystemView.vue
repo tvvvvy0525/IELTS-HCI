@@ -68,6 +68,8 @@
       </div>
     </div>
 
+    <VocabularyDictionaryPanel />
+
     <!-- 核心指标 Grid -->
     <div class="metrics-grid">
       <!-- 计划考试日期 -->
@@ -279,6 +281,7 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
 import { RouterLink } from 'vue-router';
+import VocabularyDictionaryPanel from '../components/VocabularyDictionaryPanel.vue';
 import { vocabularyStore } from '../utils/vocabularyStore.js';
 import { getUserGoals, setUserGoals, USER_GOALS_UPDATED_EVENT } from '../utils/userGoals.js';
 import { getEffectiveVocabularyMode, getVocabularySettings, setVocabularySettings, VOCABULARY_SETTINGS_UPDATED_EVENT } from '../utils/vocabularySettings.js';

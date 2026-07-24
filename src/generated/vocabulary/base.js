@@ -2020,7 +2020,7 @@ export const vocabulary = {
             "southeast"
           ],
           "pos": "n./adj.",
-          "meaning": "-",
+          "meaning": "东南；东南地区；东南的；向东南的；来自东南的；往东南",
           "example": "-",
           "extra": "-"
         },
@@ -2033,7 +2033,7 @@ export const vocabulary = {
             "southwest"
           ],
           "pos": "n./adj.",
-          "meaning": "-",
+          "meaning": "西南；西南方；西南地区；西南的；来自西南方的；往西南",
           "example": "-",
           "extra": "-"
         }
@@ -2048,7 +2048,7 @@ export const vocabulary = {
             "northeast"
           ],
           "pos": "n./adj.",
-          "meaning": "-",
+          "meaning": "东北；东北的；向东北的；来自东北的；向东北；来自东北",
           "example": "-",
           "extra": "-"
         },
@@ -2061,7 +2061,7 @@ export const vocabulary = {
             "northwest"
           ],
           "pos": "n./adj.",
-          "meaning": "-",
+          "meaning": "西北；西北方；西北的；在西北的；来自西北的；向西北",
           "example": "-",
           "extra": "-"
         },
@@ -2074,7 +2074,7 @@ export const vocabulary = {
             "eastern"
           ],
           "pos": "adj.",
-          "meaning": "-",
+          "meaning": "东方的；向东的；自东的",
           "example": "-",
           "extra": "-"
         },
@@ -2344,7 +2344,7 @@ export const vocabulary = {
             "pollution"
           ],
           "pos": "n.",
-          "meaning": "-",
+          "meaning": "污染；玷污",
           "example": "-",
           "extra": "-"
         },
@@ -2534,7 +2534,7 @@ export const vocabulary = {
             "super"
           ],
           "pos": "adj.",
-          "meaning": "-",
+          "meaning": "超级的；极好的；上等的；特大的；非常",
           "example": "-",
           "extra": "-"
         },
@@ -2547,7 +2547,7 @@ export const vocabulary = {
             "interesting"
           ],
           "pos": "adj.",
-          "meaning": "-",
+          "meaning": "有趣的",
           "example": "-",
           "extra": "-"
         },
@@ -2712,7 +2712,7 @@ export const vocabulary = {
             "sunset"
           ],
           "pos": "n.",
-          "meaning": "-",
+          "meaning": "日落；晚年",
           "example": "-",
           "extra": "-"
         },
@@ -2890,7 +2890,7 @@ export const vocabulary = {
             "waterfall"
           ],
           "pos": "n.",
-          "meaning": "-",
+          "meaning": "瀑布",
           "example": "-",
           "extra": "-"
         },
@@ -3093,7 +3093,7 @@ export const vocabulary = {
             "flash"
           ],
           "pos": "v./n.",
-          "meaning": "",
+          "meaning": "闪光；闪现；一瞬间；反射；使闪光",
           "example": "",
           "extra": "flash through sb.'s mind 闪过某人脑海"
         },
@@ -3106,7 +3106,7 @@ export const vocabulary = {
             "float"
           ],
           "pos": "v.",
-          "meaning": "",
+          "meaning": "漂流物；浮舟；漂浮；浮萍；彩车；浮动",
           "example": "-",
           "extra": "-"
         }
@@ -3121,7 +3121,7 @@ export const vocabulary = {
             "environment"
           ],
           "pos": "n.",
-          "meaning": "-",
+          "meaning": "环境；外界；围绕",
           "example": "-",
           "extra": "-"
         },
@@ -3160,7 +3160,7 @@ export const vocabulary = {
             "situation"
           ],
           "pos": "n.",
-          "meaning": "-",
+          "meaning": "情形；境遇；位置；情境；处境",
           "example": "-",
           "extra": "-"
         }
@@ -3175,7 +3175,7 @@ export const vocabulary = {
             "nature"
           ],
           "pos": "n.",
-          "meaning": "-",
+          "meaning": "自然；大自然；本性；性格；性质；性能",
           "example": "-",
           "extra": "-"
         },
@@ -3188,7 +3188,7 @@ export const vocabulary = {
             "natural"
           ],
           "pos": "adj.",
-          "meaning": "-",
+          "meaning": "自然的；自然界的；本能的；天然的；正常的",
           "example": "-",
           "extra": "-"
         },
@@ -8362,7 +8362,7 @@ export const vocabulary = {
             "education"
           ],
           "pos": "n.",
-          "meaning": "",
+          "meaning": "教育；训练；教育学",
           "example": "-",
           "extra": "-"
         },
@@ -8375,7 +8375,7 @@ export const vocabulary = {
             "primary"
           ],
           "pos": "adj.",
-          "meaning": "-",
+          "meaning": "主要的；初期的；根本的；首要的；基本的",
           "example": "-",
           "extra": "-"
         },
@@ -8388,7 +8388,7 @@ export const vocabulary = {
             "secondary"
           ],
           "pos": "adj.",
-          "meaning": "-",
+          "meaning": "中级的；中等的；次要的；第二的；从属的；辅助的",
           "example": "-",
           "extra": "-"
         }
@@ -8403,7 +8403,7 @@ export const vocabulary = {
             "university"
           ],
           "pos": "n.",
-          "meaning": "-",
+          "meaning": "大学",
           "example": "-",
           "extra": "-"
         },
@@ -31320,7 +31320,7 @@ export const vocabulary = {
             "Russian"
           ],
           "pos": "adj./n.",
-          "meaning": "",
+          "meaning": "俄国人；俄语；俄国的；俄语的",
           "example": "-",
           "extra": "-"
         },
@@ -31333,7 +31333,7 @@ export const vocabulary = {
             "Spanish"
           ],
           "pos": "adj./n.",
-          "meaning": "",
+          "meaning": "西班牙人；西班牙语；西班牙的",
           "example": "-",
           "extra": "-"
         },
@@ -31361,7 +31361,7 @@ export const vocabulary = {
             "Greek"
           ],
           "pos": "adj./n.",
-          "meaning": "",
+          "meaning": "希腊人；希腊语；希腊的；希腊人的；希腊",
           "example": "-",
           "extra": "-"
         },
@@ -31374,7 +31374,7 @@ export const vocabulary = {
             "Italian"
           ],
           "pos": "adj./n.",
-          "meaning": "",
+          "meaning": "意大利人；意大利语；意大利的；意大利语的",
           "example": "-",
           "extra": "-"
         },
@@ -31400,7 +31400,7 @@ export const vocabulary = {
             "Indian"
           ],
           "pos": "adj./n.",
-          "meaning": "",
+          "meaning": "印度人；印第安人；印第安语；印度的；印度群岛的；印第安语的",
           "example": "-",
           "extra": "-"
         }
@@ -31428,7 +31428,7 @@ export const vocabulary = {
             "New Zealand"
           ],
           "pos": "n.",
-          "meaning": "",
+          "meaning": "新西兰",
           "example": "-",
           "extra": "-"
         },
@@ -31441,7 +31441,7 @@ export const vocabulary = {
             "Canada"
           ],
           "pos": "n.",
-          "meaning": "",
+          "meaning": "加拿大",
           "example": "-",
           "extra": "-"
         }
@@ -31456,7 +31456,7 @@ export const vocabulary = {
             "Britain"
           ],
           "pos": "n.",
-          "meaning": "",
+          "meaning": "英国",
           "example": "-",
           "extra": "-"
         },
@@ -31469,7 +31469,7 @@ export const vocabulary = {
             "France"
           ],
           "pos": "n.",
-          "meaning": "",
+          "meaning": "法国",
           "example": "-",
           "extra": "-"
         },
@@ -31482,7 +31482,7 @@ export const vocabulary = {
             "Germany"
           ],
           "pos": "n.",
-          "meaning": "",
+          "meaning": "德国",
           "example": "-",
           "extra": "-"
         }
@@ -49946,4 +49946,4 @@ export const vocabulary = {
       ]
     ]
   }
-};
+}

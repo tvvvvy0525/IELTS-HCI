@@ -63,8 +63,11 @@
 
           <!-- 朗读/看题切换按钮 -->
           <div class="question-controls" v-if="part !== 'Part2'">
-            <button class="ghost-btn-small" type="button" @click="handleQuestionAction">
-              {{ currentQuestionMode === 'read' ? '🔊 朗读题目' : '👁️ 显示文本' }}
+            <button class="ghost-btn-small" type="button" @click="readQuestionAloud">
+              {{ isSpeakingQuestion ? '正在朗读' : currentQuestionMode === 'listen' ? '重播题目' : '朗读题目' }}
+            </button>
+            <button v-if="currentQuestionMode === 'listen'" class="ghost-btn-small" type="button" @click="showQuestionText">
+              显示文本
             </button>
           </div>
 
@@ -73,9 +76,10 @@
             {{ formatTime(speakRemaining) }}
           </div>
         </div>
-        <p class="question-text" :class="{ 'blurred-text': currentQuestionMode === 'listen' }" @click="currentQuestionMode = 'read'">
+        <p class="question-text" :class="{ 'blurred-text': currentQuestionMode === 'listen' }" @click="showQuestionText">
           {{ questions[currentQuestionIndex] }}
         </p>
+        <p v-if="ttsStatus" class="tts-status">{{ ttsStatus }}</p>
       </div>
 
       <!-- 录音控制区 -->
@@ -287,62 +291,261 @@ const topicId = route.query.topicId || ''
 // 读取看题/听题设置
 const speakingSettings = getSpeakingSettings()
 const currentQuestionMode = ref(speakingSettings.questionMode || 'read')
+const ttsStatus = ref('')
+const isSpeakingQuestion = ref(false)
+const ttsUnavailableHint = '浏览器没有启动系统朗读。请先强制刷新页面；如果仍无声，当前浏览器的 Web Speech 语音引擎不可用。'
 
 function toggleQuestionMode() {
   currentQuestionMode.value = currentQuestionMode.value === 'read' ? 'listen' : 'read'
 }
-function handleQuestionAction() {
-  if (currentQuestionMode.value === 'read') {
-    currentQuestionMode.value = 'listen'
-    speakText(questions.value[currentQuestionIndex.value])
-  } else {
-    currentQuestionMode.value = 'read'
-    window.speechSynthesis.cancel() // 决定看题时，停止朗读
-  }
+
+function readQuestionAloud() {
+  currentQuestionMode.value = 'listen'
+  speakText(questions.value[currentQuestionIndex.value])
+}
+
+function showQuestionText() {
+  currentQuestionMode.value = 'read'
+  stopSpeaking() // 决定看题时，停止朗读
 }
 
 let currentUtterance = null // 提升变量，防止垃圾回收导致怪音
+let currentTtsAudio = null
+let speechRequestId = 0
+let cachedEnglishVoice = null
+let voicesReadyPromise = null
 
-function speakText(text, callback) {
-  if (!text) return
-  // 先停止之前的朗读
-  window.speechSynthesis.cancel()
+const PREFERRED_MAC_VOICE_NAMES = [
+  'Daniel',
+  'Samantha',
+  'Karen',
+  'Alex',
+  'Moira',
+  'Tessa',
+  'Fiona',
+  'Arthur',
+  'Martha',
+]
 
-  // 延时一小会儿再播放，防止 cancel 刚执行完就 speak 导致底层缓冲区错乱产生机械音/电流音
-  setTimeout(() => {
-    currentUtterance = new SpeechSynthesisUtterance(text)
-    
+function isOnlineVoice(voice) {
+  const name = `${voice?.name || ''} ${voice?.voiceURI || ''}`.toLowerCase()
+  return /google|microsoft|natural|online|cloud/.test(name) || voice?.localService === false
+}
+
+function scoreMacEnglishVoice(voice) {
+  if (!voice?.lang?.toLowerCase().startsWith('en')) return -1
+  if (isOnlineVoice(voice)) return -1
+
+  const name = voice.name || ''
+  let score = voice.localService ? 100 : 40
+
+  const preferredIndex = PREFERRED_MAC_VOICE_NAMES.findIndex((item) => name.includes(item))
+  if (preferredIndex >= 0) score += 80 - preferredIndex
+  if (voice.lang.startsWith('en-GB')) score += 12
+  if (voice.lang.startsWith('en-US')) score += 8
+
+  return score
+}
+
+function getBestMacEnglishVoice(voices) {
+  return [...voices]
+    .map((voice) => ({ voice, score: scoreMacEnglishVoice(voice) }))
+    .filter((item) => item.score >= 0)
+    .sort((a, b) => b.score - a.score)[0]?.voice || null
+}
+
+function getFallbackEnglishVoice(voices) {
+  return voices.find((voice) => voice.lang?.startsWith('en-GB'))
+    || voices.find((voice) => voice.lang?.startsWith('en-US'))
+    || voices.find((voice) => voice.lang?.toLowerCase().startsWith('en'))
+    || null
+}
+
+function resolveEnglishVoice(voices) {
+  return getBestMacEnglishVoice(voices) || getFallbackEnglishVoice(voices)
+}
+
+function getLoadedVoices() {
+  return new Promise((resolve) => {
     const voices = window.speechSynthesis.getVoices()
-    const useUkMale = Math.random() < 0.5 // 50% 概率二选一
-    
-    let selectedVoice = null
-    
-    if (useUkMale) {
-      // 寻找英音男声：优先匹配名字包含 Daniel 或 Male 的 en-GB
-      selectedVoice = voices.find(v => v.lang.startsWith('en-GB') && (v.name.includes('Daniel') || v.name.toLowerCase().includes('male')))
-      // 兜底：只要是 en-GB
-      if (!selectedVoice) selectedVoice = voices.find(v => v.lang.startsWith('en-GB'))
-      currentUtterance.lang = 'en-GB'
-    } else {
-      // 寻找美音女声：优先匹配名字包含 Samantha, Zira 或 Female 的 en-US
-      selectedVoice = voices.find(v => v.lang.startsWith('en-US') && (v.name.includes('Samantha') || v.name.includes('Zira') || v.name.toLowerCase().includes('female')))
-      // 兜底：只要是 en-US
-      if (!selectedVoice) selectedVoice = voices.find(v => v.lang.startsWith('en-US'))
-      currentUtterance.lang = 'en-US'
+    if (voices.length) {
+      resolve(voices)
+      return
     }
-    
+
+    const handleVoicesChanged = () => {
+      window.clearTimeout(timeout)
+      window.speechSynthesis.removeEventListener('voiceschanged', handleVoicesChanged)
+      resolve(window.speechSynthesis.getVoices())
+    }
+
+    const timeout = window.setTimeout(() => {
+      window.speechSynthesis.removeEventListener('voiceschanged', handleVoicesChanged)
+      resolve(window.speechSynthesis.getVoices())
+    }, 600)
+
+    window.speechSynthesis.addEventListener('voiceschanged', handleVoicesChanged, { once: true })
+  })
+}
+
+function preloadTtsVoices() {
+  if (!window.speechSynthesis) return Promise.resolve([])
+  if (!voicesReadyPromise) {
+    voicesReadyPromise = getLoadedVoices().then((voices) => {
+      cachedEnglishVoice = resolveEnglishVoice(voices)
+      return voices
+    })
+  }
+  return voicesReadyPromise
+}
+
+function stopSpeaking() {
+  speechRequestId++
+  if (currentTtsAudio) {
+    currentTtsAudio.pause()
+    if (currentTtsAudio.src) URL.revokeObjectURL(currentTtsAudio.src)
+    currentTtsAudio = null
+  }
+  if (window.speechSynthesis) window.speechSynthesis.cancel()
+  currentUtterance = null
+  isSpeakingQuestion.value = false
+  ttsStatus.value = ''
+}
+
+async function trySpeakWithLocalMacTts(text, callback, requestId) {
+  const response = await fetch('/api/local-tts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, voice: 'Daniel' }),
+  })
+
+  if (!response.ok) throw new Error(await response.text())
+
+  const audioBlob = await response.blob()
+  if (requestId !== speechRequestId) return true
+
+  const audioUrl = URL.createObjectURL(audioBlob)
+  const audio = new Audio(audioUrl)
+  currentTtsAudio = audio
+  audio.onplay = () => {
+    if (requestId !== speechRequestId) return
+    isSpeakingQuestion.value = true
+    ttsStatus.value = '正在朗读：macOS Daniel'
+  }
+  audio.onended = () => {
+    if (requestId !== speechRequestId) return
+    URL.revokeObjectURL(audioUrl)
+    currentTtsAudio = null
+    isSpeakingQuestion.value = false
+    ttsStatus.value = ''
+    if (callback) callback()
+  }
+  audio.onerror = () => {
+    URL.revokeObjectURL(audioUrl)
+    currentTtsAudio = null
+    throw new Error('Generated audio playback failed')
+  }
+
+  await audio.play()
+  return true
+}
+
+function speakWithWebSpeech(text, callback, requestId) {
+  if (!text) return
+  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+    ttsStatus.value = '当前浏览器不支持系统语音朗读'
+    return
+  }
+
+  window.speechSynthesis.cancel()
+  window.speechSynthesis.resume()
+
+  const voices = window.speechSynthesis.getVoices()
+  cachedEnglishVoice = resolveEnglishVoice(voices) || cachedEnglishVoice
+  if (!cachedEnglishVoice) preloadTtsVoices()
+
+  let hasStarted = false
+  let triedExplicitVoice = false
+
+  const speakWithVoice = (selectedVoice = null) => {
+    currentUtterance = new SpeechSynthesisUtterance(text)
+
     if (selectedVoice) {
       currentUtterance.voice = selectedVoice
+      currentUtterance.lang = selectedVoice.lang
+    } else {
+      currentUtterance.lang = cachedEnglishVoice?.lang || 'en-GB'
     }
-    
-    currentUtterance.rate = 0.9 // 语速略慢
 
-    if (callback) {
-      currentUtterance.onend = callback
+    currentUtterance.rate = 0.9 // 语速略慢
+    currentUtterance.volume = 1
+    currentUtterance.pitch = 1
+    currentUtterance.onstart = () => {
+      if (requestId !== speechRequestId) return
+      hasStarted = true
+      isSpeakingQuestion.value = true
+      ttsStatus.value = selectedVoice
+        ? `正在朗读：${selectedVoice.name}`
+        : '正在朗读：系统默认英文语音'
+    }
+    currentUtterance.onerror = (event) => {
+      if (requestId !== speechRequestId || event.error === 'canceled') return
+      isSpeakingQuestion.value = false
+      ttsStatus.value = `朗读失败：${event.error}`
+      console.warn('TTS speak failed:', event.error, selectedVoice?.name || 'default voice')
+    }
+    currentUtterance.onend = () => {
+      if (requestId !== speechRequestId) return
+      currentUtterance = null
+      isSpeakingQuestion.value = false
+      ttsStatus.value = ''
+      if (callback) callback()
     }
 
     window.speechSynthesis.speak(currentUtterance)
-  }, 150); // 给它 150ms 的喘息时间
+    window.speechSynthesis.resume()
+  }
+
+  ttsStatus.value = cachedEnglishVoice
+    ? `准备朗读：优先使用系统英文语音 ${cachedEnglishVoice.name}`
+    : '准备朗读：系统默认英文语音'
+
+  // 先走系统默认英文语音；部分 macOS/Chrome 组合指定 voice 会静默。
+  speakWithVoice()
+
+  window.setTimeout(() => {
+    if (requestId !== speechRequestId) return
+    if (hasStarted || triedExplicitVoice || !cachedEnglishVoice) return
+    triedExplicitVoice = true
+    window.speechSynthesis.cancel()
+    window.speechSynthesis.resume()
+    speakWithVoice(cachedEnglishVoice)
+  }, 900)
+
+  window.setTimeout(() => {
+    if (requestId !== speechRequestId) return
+    if (!hasStarted) {
+      isSpeakingQuestion.value = false
+      ttsStatus.value = ttsUnavailableHint
+    }
+  }, 1600)
+}
+
+async function speakText(text, callback) {
+  if (!text) return
+  const requestId = ++speechRequestId
+  stopSpeaking()
+  speechRequestId = requestId
+  ttsStatus.value = '正在调用 macOS 本地语音...'
+
+  try {
+    await trySpeakWithLocalMacTts(text, callback, requestId)
+  } catch (error) {
+    if (requestId !== speechRequestId) return
+    console.warn('Local macOS TTS failed, falling back to Web Speech:', error)
+    ttsStatus.value = '本地 macOS 语音不可用，改用浏览器语音...'
+    speakWithWebSpeech(text, callback, requestId)
+  }
 }
 
 // 会话与题卡
@@ -585,6 +788,7 @@ function nextQuestion() {
 async function finishPractice() {
   phase.value = 'done'
   clearTimers()
+  stopSpeaking()
 
   const transcript = getSessionFullTranscript(session.value)
   const durationSecs = getSessionTotalDuration(session.value)
@@ -716,10 +920,7 @@ onMounted(() => {
 
   // 预热 TTS 引擎，解决首次朗读延迟与“外星音”问题
   try {
-    const warmUp = new SpeechSynthesisUtterance(' ')
-    warmUp.volume = 0
-    window.speechSynthesis.speak(warmUp)
-    window.speechSynthesis.getVoices() // 促使浏览器加载语音包
+    preloadTtsVoices()
   } catch (e) {
     console.warn('TTS warm-up failed:', e)
   }
@@ -727,6 +928,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   clearTimers()
+  stopSpeaking()
   stopBrowserAsr()
 })
 </script>
@@ -941,6 +1143,12 @@ onUnmounted(() => {
   font-size: 1.05rem;
   line-height: 1.65;
   font-weight: 500;
+}
+
+.tts-status {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
 }
 
 /* 录音区 */

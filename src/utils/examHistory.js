@@ -236,6 +236,25 @@ export function clearExamHistory(storage) {
   emitHistoryUpdated()
 }
 
+export function deleteExamRecord(targetRecord, storage) {
+  if (!targetRecord) return false
+  const targetStorage = resolveStorage(storage)
+  const history = getExamHistory(targetStorage)
+  const nextHistory = history.filter(
+    (record) => !(
+      record.timestamp === targetRecord.timestamp
+      && record.examId === targetRecord.examId
+      && record.subject === targetRecord.subject
+    ),
+  )
+
+  if (nextHistory.length === history.length) return false
+
+  targetStorage.setItem(EXAM_HISTORY_STORAGE_KEY, JSON.stringify(nextHistory))
+  emitHistoryUpdated()
+  return true
+}
+
 export function getRecentExamRecords(storage, limit = 3) {
   return getExamHistory(storage).slice(0, limit)
 }

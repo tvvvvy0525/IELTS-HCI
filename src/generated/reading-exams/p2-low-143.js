@@ -65,7 +65,7 @@
         "q12",
         "q13"
       ],
-      "bodyHtml": "<div class=\"group\" id=\"q11-12-13-anchor\">\n                 <h4>Questions 24–26</h4>\n                <p>Complete the sentences below.</p>\n                <p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>\n                <div class=\"sentence-completion\">\n                    <p>\n                    <strong>24</strong> Kudzu has reduced the <input type=\"text\" id=\"q24_input\" name=\"q11\"> of certain areas in the south-east of the USA.\n                    </p>\n                    <p>\n                    <strong>25</strong> Some introduced species present a low level of threat if they remain within a small area and do not disturb the <input type=\"text\" id=\"q25_input\" name=\"q12\"> of the surrounding ecosystem.\n                    </p>\n                    <p>\n                    <strong>26</strong> The effect of invasive jellyfish in the Black Sea was greater than that from <input type=\"text\" id=\"q26_input\" name=\"q13\"> factories.\n                    </p>\n                </div>\n            </div>"
+      "bodyHtml": "<div class=\"group\" id=\"q11-12-13-anchor\">\n                 <h4>Questions 24–26</h4>\n                <p>Complete the sentences below.</p>\n                <p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>\n                <div class=\"sentence-completion\">\n                    <p>\n                    <strong>24</strong> Kudzu has reduced the <input type=\"text\" id=\"q24_input\" name=\"q11\"> of certain areas in the south-east of the USA.\n                    </p>\n                    <p>\n                    <strong>25</strong> Some introduced species present a low level of threat if they remain within a small area and do not disturb the <input type=\"text\" id=\"q25_input\" name=\"q12\"> of the surrounding ecosystem.\n                    </p>\n                    <p>\n                    <strong>26</strong> The effect of invasive jellyfish in the Black Sea was greater than that <input type=\"text\" id=\"q26_input\" name=\"q13\"> from factories.\n                    </p>\n                </div>\n            </div>"
     }
   ],
   "answerKey": {
@@ -85,7 +85,7 @@
   },
   "sourceRefs": {
     "shuiHtml": "睡着过项目组/2. 所有文章(11.20)[192篇]/54. P2 - The impact of invasive species 入侵物种的影响/54. P2 - The impact of invasive species 入侵物种的影响.html",
-    "shuiPdf": "睡着过项目组/2. 所有文章(11.20)[192篇]/54. P2 - The impact of invasive species 入侵物种的影响/54. P2 - The impact of invasive species 入侵物种的影响.pdf",
+    "pdf": "ReadingPractice/PDF/54. P2 - The impact of invasive species 入侵物种的影响.pdf",
     "ieltsHtml": null
   },
   "audit": {

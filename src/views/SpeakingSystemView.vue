@@ -23,6 +23,14 @@
       </div>
     </section>
 
+    <section class="speaking-library-strip">
+      <div>
+        <p class="eyebrow">Corpus</p>
+        <h3>口语语料库</h3>
+      </div>
+      <button class="primary-btn" type="button" @click="openSpeakingCorpus">打开语料库</button>
+    </section>
+
     <!-- Part 选择卡片 -->
     <div class="part-cards">
       <div
@@ -85,32 +93,128 @@
           <div class="topic-row-main">
             <div class="topic-row-head">
               <strong>{{ topic.title }}</strong>
-              <span class="topic-count">{{ topic.questionCount }} 题</span>
+              <div class="topic-row-meta">
+                <span v-if="getTopicNotePreview(topic.id)" class="topic-note-badge">已记笔记</span>
+                <span class="topic-count">{{ topic.questionCount }} 题</span>
+              </div>
             </div>
             <p class="topic-row-subtitle">{{ topic.subtitle }}</p>
             <ul class="topic-preview">
               <li v-for="(line, index) in topic.preview" :key="`${topic.id}-${index}`">{{ line }}</li>
             </ul>
+            <p v-if="getTopicNotePreview(topic.id)" class="topic-note-preview">
+              {{ getTopicNotePreview(topic.id) }}
+            </p>
           </div>
-          <button
-            class="topic-start-btn"
-            type="button"
-            @click.stop="startPractice(topic.id)"
-          >
-            开始练习
-          </button>
+          <div class="topic-row-actions">
+            <button
+              class="topic-note-btn"
+              type="button"
+              @click.stop="openNoteModal(topic)"
+            >
+              {{ getTopicNotePreview(topic.id) ? '编辑笔记' : '记笔记' }}
+            </button>
+            <button
+              class="topic-start-btn"
+              type="button"
+              @click.stop="startPractice(topic.id)"
+            >
+              开始练习
+            </button>
+          </div>
         </div>
       </div>
     </section>
+
+    <div v-if="showNoteModal" class="wizard-backdrop" @click="closeNoteModal">
+      <div class="wizard-card topic-note-modal" @click.stop>
+        <div class="topic-note-modal-header">
+          <div>
+            <p class="eyebrow">Speaking Notes</p>
+            <h3>{{ noteModalTopic?.title }}</h3>
+            <p class="topic-note-modal-desc">每一道题单独记录素材、例子、思路和高频表达。</p>
+          </div>
+          <button class="topic-note-close" type="button" @click="closeNoteModal">&times;</button>
+        </div>
+
+        <div class="topic-note-viewbar">
+          <span class="topic-note-view-label">
+            {{ noteViewMode === 'edit' ? '编辑模式' : '预览模式' }}
+          </span>
+          <button class="ghost-btn topic-note-view-toggle" type="button" @click="toggleNoteView">
+            {{ noteViewMode === 'edit' ? '切换到预览' : '切换到编辑' }}
+          </button>
+        </div>
+
+        <div class="topic-note-stack">
+          <section
+            v-for="question in noteQuestionList"
+            :key="question.id || 'topic-note'"
+            class="topic-note-block"
+          >
+            <div class="topic-note-block-header">
+              <div>
+                <div class="topic-note-question-label">
+                  {{ question.label }}
+                  <span v-if="hasQuestionDraft(question.id)" class="topic-note-question-status">已记</span>
+                </div>
+                <p class="topic-note-question-text-full">{{ question.text }}</p>
+              </div>
+              <button
+                v-if="hasQuestionDraft(question.id)"
+                class="ghost-btn topic-note-delete-btn"
+                type="button"
+                @click="removeQuestionNote(question.id)"
+              >
+                删除
+              </button>
+            </div>
+
+            <textarea
+              v-if="noteViewMode === 'edit'"
+              v-model="noteDrafts[question.id]"
+              class="topic-note-textarea"
+              placeholder="例如：&#10;## 开头思路&#10;- 先表态&#10;- 举一个个人例子&#10;&#10;## 可替换表达&#10;- from my perspective&#10;- what impressed me most was..."
+              rows="8"
+              @focus="selectNoteQuestion(question.id)"
+              @blur="saveQuestionDraft(question.id)"
+            ></textarea>
+            <div
+              v-else
+              class="topic-note-preview-panel markdown-body"
+              v-html="renderedQuestionNote(question.id)"
+            ></div>
+          </section>
+        </div>
+
+        <div class="topic-note-modal-actions">
+          <span v-if="currentNoteUpdatedAt" class="topic-note-updated">
+            当前题上次更新：{{ formatNoteUpdatedAt(currentNoteUpdatedAt) }}
+          </span>
+          <div class="topic-note-btn-group">
+            <button class="primary-btn" type="button" @click="saveAllTopicNotes">保存全部</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { computed, ref, onMounted, watch } from 'vue'
+import { marked } from 'marked'
 import { useRouter } from 'vue-router'
-import { getTopicList, getRandomTopic } from '../utils/speakingPractice.js'
+import { getTopicList, getRandomTopic, getTopicById } from '../utils/speakingPractice.js'
 import { getSpeakingSettings } from '../utils/speakingSettings.js'
 import { isBrowserAsrSupported } from '../utils/speakingAsrProviders.js'
+import {
+  deleteSpeakingTopicNotePersistent,
+  getSpeakingTopicNote,
+  getSpeakingTopicNoteEntries,
+  getSpeakingTopicNotes,
+  saveSpeakingTopicNotePersistent,
+  syncSpeakingTopicNotesWithBackend,
+} from '../utils/speakingTopicNotes.js'
 
 const router = useRouter()
 
@@ -141,6 +245,18 @@ const partOptions = [
 const selectedPart = ref('Part2')
 const topicList = ref([])
 const selectedTopicId = ref('')
+const topicNotes = ref({})
+const showNoteModal = ref(false)
+const noteModalTopic = ref(null)
+const selectedNoteQuestionId = ref('')
+const noteViewMode = ref('edit')
+const noteDrafts = ref({})
+const noteUpdatedAt = ref({})
+const currentNoteUpdatedAt = ref('')
+const noteQuestionList = computed(() => {
+  if (!noteModalTopic.value) return []
+  return getTopicQuestions(noteModalTopic.value)
+})
 
 // ASR 可用状态
 const asrStatusText = ref('检测语音服务中...')
@@ -152,8 +268,14 @@ function syncTopicList() {
   selectedTopicId.value = topics[0]?.id || ''
 }
 
+async function syncTopicNotes() {
+  topicNotes.value = getSpeakingTopicNotes()
+  topicNotes.value = await syncSpeakingTopicNotesWithBackend()
+}
+
 onMounted(async () => {
   syncTopicList()
+  await syncTopicNotes()
 
   // 检测 ASR 可用状态
   const settings = getSpeakingSettings()
@@ -181,12 +303,199 @@ function randomTopic() {
   selectedTopicId.value = topic.id
 }
 
+function getTopicQuestions(topic) {
+  const fullTopic = getTopicById(topic.id, selectedPart.value)
+  const legacyNote = getSpeakingTopicNote(selectedPart.value, topic.id)
+  const legacyItems = legacyNote?.content?.trim()
+    ? [{
+        id: '',
+        label: '整题笔记',
+        text: '旧版按整个话题保存的笔记',
+      }]
+    : []
+  let questionItems = []
+
+  if (selectedPart.value === 'Part1') {
+    questionItems = (fullTopic.part1?.questions || []).map((question, index) => ({
+      id: `q${index + 1}`,
+      label: `Question ${index + 1}`,
+      text: question,
+    }))
+    return [...legacyItems, ...questionItems]
+  }
+
+  if (selectedPart.value === 'Part2') {
+    questionItems = (fullTopic.part2?.cueCard || [])
+      .slice(1)
+      .map((question, index) => ({
+        id: `q${index + 1}`,
+        label: `Cue ${index + 1}`,
+        text: question,
+      }))
+    return [...legacyItems, ...questionItems]
+  }
+
+  questionItems = (fullTopic.part3?.questions || []).map((question, index) => ({
+    id: `q${index + 1}`,
+    label: `Question ${index + 1}`,
+    text: question,
+  }))
+  return [...legacyItems, ...questionItems]
+}
+
+function getPlainNotePreview(content) {
+  return content
+    .replace(/[#>*_`~-]+/g, ' ')
+    .replace(/\[(.*?)\]\((.*?)\)/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80)
+}
+
+function getQuestionNotePreview(topicId, questionId) {
+  const note = getSpeakingTopicNote(selectedPart.value, topicId, questionId)
+  if (!note?.content?.trim()) return ''
+  return getPlainNotePreview(note.content)
+}
+
+function getTopicNotePreview(topicId) {
+  const entries = getSpeakingTopicNoteEntries(selectedPart.value, topicId)
+  const firstNote = entries.find((entry) => entry.note?.content?.trim())?.note
+  if (!firstNote) return ''
+  return getPlainNotePreview(firstNote.content)
+}
+
+function loadSelectedQuestionNote() {
+  if (!noteModalTopic.value) {
+    currentNoteUpdatedAt.value = ''
+    return
+  }
+  const note = getSpeakingTopicNote(selectedPart.value, noteModalTopic.value.id, selectedNoteQuestionId.value)
+  currentNoteUpdatedAt.value = note?.updatedAt || ''
+}
+
+function loadTopicNoteDrafts(topic) {
+  const drafts = {}
+  const updatedAt = {}
+  getTopicQuestions(topic).forEach((question) => {
+    const note = getSpeakingTopicNote(selectedPart.value, topic.id, question.id)
+    drafts[question.id] = note?.content || ''
+    updatedAt[question.id] = note?.updatedAt || ''
+  })
+  noteDrafts.value = drafts
+  noteUpdatedAt.value = updatedAt
+}
+
+function openNoteModal(topic) {
+  noteModalTopic.value = topic
+  selectedNoteQuestionId.value = getTopicQuestions(topic)[0]?.id || ''
+  noteViewMode.value = 'edit'
+  loadTopicNoteDrafts(topic)
+  loadSelectedQuestionNote()
+  showNoteModal.value = true
+}
+
+function selectNoteQuestion(questionId) {
+  if (selectedNoteQuestionId.value !== questionId) {
+    saveQuestionDraft(selectedNoteQuestionId.value)
+  }
+  selectedNoteQuestionId.value = questionId
+  loadSelectedQuestionNote()
+}
+
+function closeNoteModal(options = {}) {
+  if (!options.skipSave) {
+    saveAllTopicNotes({ keepOpen: true })
+  }
+  showNoteModal.value = false
+  noteModalTopic.value = null
+  selectedNoteQuestionId.value = ''
+  noteViewMode.value = 'edit'
+  noteDrafts.value = {}
+  noteUpdatedAt.value = {}
+  currentNoteUpdatedAt.value = ''
+}
+
+async function saveQuestionDraft(questionId) {
+  if (!noteModalTopic.value || !Object.prototype.hasOwnProperty.call(noteDrafts.value, questionId)) return
+
+  const part = selectedPart.value
+  const topicId = noteModalTopic.value.id
+  const content = (noteDrafts.value[questionId] || '').trim()
+  const hadSavedNote = Boolean(noteUpdatedAt.value[questionId])
+  if (!content) {
+    if (hadSavedNote) {
+      topicNotes.value = await deleteSpeakingTopicNotePersistent(part, topicId, questionId)
+      noteUpdatedAt.value[questionId] = ''
+    }
+    return
+  }
+
+  topicNotes.value = await saveSpeakingTopicNotePersistent(part, topicId, { content }, questionId)
+  const note = getSpeakingTopicNote(part, topicId, questionId)
+  noteUpdatedAt.value[questionId] = note?.updatedAt || ''
+  if (selectedNoteQuestionId.value === questionId) {
+    currentNoteUpdatedAt.value = note?.updatedAt || ''
+  }
+}
+
+async function saveAllTopicNotes(options = {}) {
+  if (!noteModalTopic.value) return
+  await Promise.all(noteQuestionList.value.map((question) => saveQuestionDraft(question.id)))
+  if (!options.keepOpen) {
+    closeNoteModal({ skipSave: true })
+  }
+}
+
+async function removeQuestionNote(questionId) {
+  if (!noteModalTopic.value) return
+  const part = selectedPart.value
+  const topicId = noteModalTopic.value.id
+  noteDrafts.value[questionId] = ''
+  topicNotes.value = await deleteSpeakingTopicNotePersistent(part, topicId, questionId)
+  noteUpdatedAt.value[questionId] = ''
+  if (selectedNoteQuestionId.value === questionId) {
+    currentNoteUpdatedAt.value = ''
+  }
+}
+
+function hasQuestionDraft(questionId) {
+  return Boolean((noteDrafts.value[questionId] || '').trim() || noteUpdatedAt.value[questionId])
+}
+
+function renderedQuestionNote(questionId) {
+  const source = (noteDrafts.value[questionId] || '').trim() || '还没有内容。'
+  return marked.parse(source, { breaks: true, gfm: true })
+}
+
+async function toggleNoteView() {
+  await saveAllTopicNotes({ keepOpen: true })
+  noteViewMode.value = noteViewMode.value === 'edit' ? 'preview' : 'edit'
+}
+
+function formatNoteUpdatedAt(value) {
+  if (!value) return ''
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  return `${date.getMonth() + 1}月${date.getDate()}日 ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
+}
+
 function startPractice(topicId = selectedTopicId.value) {
   router.push({
     path: '/exam/speaking/practice',
     query: {
       part: selectedPart.value,
       topicId,
+    },
+  })
+}
+
+function openSpeakingCorpus() {
+  router.push({
+    path: '/exam/notes',
+    query: {
+      subject: 'speaking',
+      type: 'corpus',
     },
   })
 }
@@ -205,6 +514,23 @@ function startPractice(topicId = selectedTopicId.value) {
   align-items: center;
   gap: 24px;
   padding: 24px;
+}
+
+.speaking-library-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  border-radius: 8px;
+  background: var(--purple-soft);
+}
+
+.speaking-library-strip h3 {
+  margin-top: 2px;
+  color: var(--purple);
+  font-size: 1rem;
 }
 
 .hero-left {
@@ -409,6 +735,12 @@ function startPractice(topicId = selectedTopicId.value) {
   margin-bottom: 6px;
 }
 
+.topic-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .topic-row-head strong {
   font-size: 0.95rem;
   color: var(--text-primary);
@@ -419,6 +751,16 @@ function startPractice(topicId = selectedTopicId.value) {
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--accent);
+}
+
+.topic-note-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f766e;
+  background: rgba(20, 184, 166, 0.12);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
 .topic-row-subtitle {
@@ -435,8 +777,39 @@ function startPractice(topicId = selectedTopicId.value) {
   line-height: 1.5;
 }
 
-.topic-start-btn {
+.topic-note-preview {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  border-left: 3px solid rgba(20, 184, 166, 0.24);
+  padding-left: 10px;
+}
+
+.topic-row-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   flex-shrink: 0;
+}
+
+.topic-note-btn {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+.topic-note-btn:hover {
+  border-color: rgba(20, 184, 166, 0.45);
+  color: #0f766e;
+}
+
+.topic-start-btn {
   align-items: center;
   display: flex;
   gap: 8px;
@@ -454,15 +827,263 @@ function startPractice(topicId = selectedTopicId.value) {
   filter: brightness(0.96);
 }
 
+.wizard-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 3000;
+}
+
+.wizard-card.topic-note-modal {
+  width: min(960px, 100%);
+  max-height: calc(100vh - 48px);
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+  overflow: auto;
+}
+
+.topic-note-modal-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.topic-note-modal-header h3 {
+  margin: 0;
+}
+
+.topic-note-modal-desc {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.topic-note-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.topic-note-viewbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-hover);
+}
+
+.topic-note-view-label {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.topic-note-view-toggle {
+  padding: 7px 12px;
+  font-size: 0.78rem;
+}
+
+.topic-note-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.topic-note-block {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 14px;
+}
+
+.topic-note-block-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.topic-note-question-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.topic-note-question-status {
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.14);
+  color: #0f766e;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 6px;
+}
+
+.topic-note-question-text-full {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.topic-note-textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background: var(--surface-hover);
+  resize: vertical;
+  min-height: 150px;
+}
+
+.topic-note-preview-panel {
+  min-height: 150px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-hover);
+  padding: 14px 16px;
+  overflow: auto;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.topic-note-preview-panel :deep(h1),
+.topic-note-preview-panel :deep(h2),
+.topic-note-preview-panel :deep(h3),
+.topic-note-preview-panel :deep(h4) {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.topic-note-preview-panel :deep(h1) { font-size: 1.5rem; }
+.topic-note-preview-panel :deep(h2) { font-size: 1.25rem; }
+.topic-note-preview-panel :deep(h3) { font-size: 1.05rem; }
+
+.topic-note-preview-panel :deep(p) {
+  margin: 0 0 12px;
+}
+
+.topic-note-preview-panel :deep(ul),
+.topic-note-preview-panel :deep(ol) {
+  margin: 0 0 12px;
+  padding-left: 1.5rem;
+  list-style-position: outside;
+}
+
+.topic-note-preview-panel :deep(ol) {
+  list-style-type: decimal;
+}
+
+.topic-note-preview-panel :deep(ul) {
+  list-style-type: disc;
+}
+
+.topic-note-preview-panel :deep(li) {
+  margin-bottom: 6px;
+  padding-left: 2px;
+}
+
+.topic-note-preview-panel :deep(li > p) {
+  margin: 0;
+}
+
+.topic-note-preview-panel :deep(blockquote) {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.topic-note-preview-panel :deep(code) {
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.topic-note-modal-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.topic-note-updated {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.topic-note-btn-group {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.topic-note-delete-btn {
+  color: var(--error);
+  border-color: rgba(239, 68, 68, 0.24);
+}
+
 @media (max-width: 860px) {
   .topic-row {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .topic-start-btn {
+  .topic-row-actions {
+    width: 100%;
+  }
+
+  .topic-start-btn,
+  .topic-note-btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .topic-note-modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topic-note-block-header,
+  .topic-note-viewbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topic-note-btn-group {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .topic-note-btn-group > * {
+    flex: 1;
   }
 }
 </style>

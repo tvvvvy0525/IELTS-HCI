@@ -10,144 +10,146 @@
     "examId": "p3-high-218",
     "title": "The Causes of Linguistic Change 语音的演变",
     "category": "P3",
-    "sourceDoc": "218. P3 - The Causes of Linguistic Change 语音的演变.pdf",
-    "noteType": "总结",
+    "sourceDoc": "P3 - The Causes of Linguistic Change(1).docx",
+    "noteType": "视觉详解",
     "matchedTitle": "The Causes of Linguistic Change 语音的演变"
   },
   "passageNotes": [
     {
-      "label": "Paragraph A",
-      "text": "所有活着的语言都会发生各种变化，其原因也各不相同。引起最多争议的变化是发音方面的变化。我们有关于早期发音的各种证据来源，如拼写的证据、从其他语言借入或被借入的词汇处理、当代语法学家的描述，以及所有相关语言和方言中的现代发音。这些证据与语音产生机制的知识相结合，通常能给我们一个非常好的早期发音概念，尽管绝对确定永远不可能。"
+      "label": "Paragraph 1",
+      "text": "所有现存语言都会经历各种各样的变化，其原因也是多种多样的。引起最多争议的是发音的变化。我们有各种证据来源可以了解早期的发音，比如拼写的证据、从其他语言借入或借出的词汇的处理方式、当代语法学家的描述，以及所有相关语言和方言中的现代发音。这些证据，加上对语音产生机制的了解，往往能让我们对早期的发音有很好的了解，尽管绝对的确定性永远不可能。当我们研究一种语言在几代人或更长时间内的发音时，我们会发现它总是处于变化之中。而且，这些变化中总是存在着大规模的规律性：例如，经过一段时间，一种语言中所有的长元音a可能变成长元音o，或者在某个特定位置（例如词尾）的所有b音可能变成p音。这种规律性的变化常被称为语音规律（sound laws）。没有放之四海而皆准的语音规律，只有针对某一特定语言在某一特定时期的特定语音规律。"
     },
     {
-      "label": "Paragraph B",
-      "text": "当我们研究一种语言在几代或更长时间内的发音时，我们会发现它容易发生变化。此外，变化中总是存在大规模的规律性：例如，在一段时间内，语言中所有的长 a 音可能变为长 o 音，或者所有在特定位置（例如词尾）的 b 音可能变为 p 音。这种规律性变化通常被称为音律。没有普遍的音律，只有特定语言在特定时期的特定音律。"
+      "label": "Paragraph 2",
+      "text": "变化的一个原因是语言之间的相互影响。我们非常彻底地学习母语，并习得一整套成为第二天性的言语习惯。当我们后来学习一门外语时，我们不可避免地会将这些言语习惯中的一部分带入外语中，因此说得并不完全像母语者那样。因此，在双语环境中，第二语言往往会受到影响而发生变化。当然，这些改变可能不会持续下去：一个孤立的波兰或德国移民到英国，其孙辈通常会说地道的英语，因为大环境的言语影响（玩伴、学校、工作）比家庭的影响更强大。但如果一个庞大而紧密联系的群体采用一种新的语言，那么他们对语言所做的改变可能会在后代中持续存在，即使后代不再说引起这些变化的原始语言。这在威尔士可以看到：威尔士语的影响改变了英语的发音，威尔士英语那种非常有特征的旋律性是从威尔士语中延续过来的。"
     },
     {
-      "label": "Paragraph C",
-      "text": "变化的一个原因是一种语言对另一种语言的影响。我们非常彻底地学习母语，并获得一整套成为第二天性的言语习惯。当我们后来学习外语时，我们不可避免地会将其中一些言语习惯带入其中，因此不会像母语者那样说话。因此，在双语环境中，第二语言往往会被修改。当然，这些修改可能不会持续：一个孤立的波兰或德国移民到英国通常会有像母语者一样说英语的孙辈，因为一般言语环境（玩伴、学校、工作）的影响比家庭的影响更强。但如果一大群紧密联系的人采用一种新语言，那么他们对这种语言所做的修改可能会在他们的后代中持续存在，即使后者不再说导致这些变化的原始语言。这在威尔士可以看到，威尔士语的影响影响了英语的发音，威尔士英语非常有特色的旋律是从威尔士语传承下来的。"
+      "label": "Paragraph 3",
+      "text": "时尚也有可能在变化过程中起作用。它无疑在变化的传播中起着作用：一个人模仿另一个人，而最有声望的人最可能被模仿，因此在一个社会群体中发生的变化可能会被另一个群体中的说话者（或多或少准确地）模仿。当一个社会群体在社会中的地位上升或下降时，它的发音也会获得或失去声望。17世纪和18世纪英语公认发音的一些变化已被证明是由一种已经存在的发音风格取代了另一种发音风格，而这种替代很可能是该时期社会大变革的结果：中产阶级权力和财富的增长，以及他们稳步向上渗透进入地主乡绅阶层，很可能将中产阶级方言的元素带入了上层阶级的言语中。然而，除了传播已经发生的变化之外，时尚实际上还可能引起发音的变化。在一个分层社会中，时尚的关键在于它的排他性：一旦时尚渗透到较低的社会群体，就该改变了。"
     },
     {
-      "label": "Paragraph D",
-      "text": "时尚也可能在变化过程中发挥作用。它肯定在变化的传播中发挥作用：一个人模仿另一个人，最有声望的人最有可能被模仿，因此在一个社会群体中发生的变化可能会被另一个群体中的说话者（或多或少准确地）模仿。当一个社会群体在世界中上升或下降时，其发音将获得或失去声望。17 和 18 世纪公认英语发音的一些变化可能是由中产阶级引入的，他们模仿了贵族阶层的言语。"
+      "label": "Paragraph 4",
+      "text": "这在服装中可以看到：时尚人士可能觉得被人模仿是一种恭维，但一旦新时尚真正流行起来，他们就必须换成别的东西，以表明自己的与众不同。语言也是如此，因为社会群体使用有特征的语言风格来将自己与其他群体区分开来。一个具有高声望的群体可能会发现自己的言语风格正被其他群体模仿，然后其成员可能会（也许是下意识地）开始改变它，也许是通过夸大其独特的特征。"
     },
     {
-      "label": "Paragraph E",
-      "text": "变化的另一个原因是儿童学习语言的方式。儿童无法完全准确地模仿言语，他们的发音往往与成人不同。在某些情况下，这些儿童发音可能会成为标准。例如，英语中 r 音的发音在 18 世纪发生了变化，当时伦敦儿童开始以不同方式发音，这种变化随后传播到其他地区。"
+      "label": "Paragraph 5",
+      "text": "然而，虽然不同语言之间的互动，以及同一语言不同方言之间的互动，可以解释一些发音的变化，但它们无法解释所有的变化。"
     },
     {
-      "label": "Paragraph F",
-      "text": "除了这些因素外，必须还有进一步的力量在起作用。经常被建议的一种力量被称为省力原则。据说我们天生懒惰，因此我们倾向于在发音器官的运动中走捷径，用要求较低的运动替换需要高精度或能量的运动，如果声音对理解不是必要的就省略它们，等等。例如，单词 scant 曾经是 skamt，但 m 在后续 t 的影响下变为 n。因此实现了省力，因为 n 和 t 在同一个地方发音（舌尖对着齿龈），而 m 在别处发音（双唇）。从 skamt 到 scant 的变化将是一个同化的例子，这是一种非常常见的变化。同化是在邻近声音影响下声音的改变。"
+      "label": "Paragraph 6",
+      "text": "另一个被提出的原因是儿童的模仿是不完美的：他们模仿父母的言语，但从不可能完全一模一样地复现。这似乎确实如此，而且即使成年人在发音上也表现出一定程度的随机变化。然而，这些事实无法解释发音的变化，除非能够证明模仿的失败中存在某种系统性的趋势。如果它们仅仅是随机的偏差，它们将相互抵消，语言中不会出现净变化。要让某些随机变化在其他变化的代价上被选择出来，必须有进一步的力量在起作用。"
     },
     {
-      "label": "Paragraph G",
-      "text": "同化不是我们减少努力而改变发音的唯一方式。一个声音可能在任何地方都被发音得不太有力：英语的 r 和 h 音现在的发音无疑比一千年前弱得多。在某些位置，声音可能完全消失。曾经 castle 和 Christmas 中的 t 被发音，gnat 和 gnaw 中的 g 也被发音。有时如果一个音节连续出现两次，整个音节可能会被省略。一个现代例子是 temporary，在英国发音时好像是 tempory。"
+      "label": "Paragraph 7",
+      "text": "一种经常被提出的力量被称为省力原则（principle of ease）。人们认为，我们天生就是懒惰的，因此我们倾向于在言语器官的运动中走捷径，用要求较低的动作代替需要高度准确性或精力的动作，如果对理解不是必要的就省略发音，等等。例如，scant 一词曾经是 skamt，但在后面 t 的影响下 m 变成了 n。这实现了一种努力的节省，因为 n 和 t 是在同一个位置发音的（舌尖抵住齿龈），而 m 则在别处发音（双唇）。从 skamt 到 scant 的变化就是同化的一个例子，这是一种非常常见的变化类型。同化是指一个音在相邻音的影响下发生变化。"
+    },
+    {
+      "label": "Paragraph 8",
+      "text": "同化不是我们为减少努力而改变发音的唯一方式。一个音可能在任何出现的地方都变得不那么用力地发音：英语中的 r 和 h 音现在无疑比一千年前发音弱得多。在某些位置，一个音可能完全消失。曾经 castle 和 Christmas 中的 t 是要发音的，gnat 和 gnaw 中的 g 也是要发音的。有时，如果一个音节连续出现两次，整个音节就会被省略。一个现代的例子是 temporary，在英国的发音就好像它是 tempory 一样。"
     }
   ],
   "questionExplanations": [
     {
-      "sectionTitle": "1. 摘要填空（Questions 27–30）",
+      "sectionTitle": "Questions 27–30 Summary 填空",
       "mode": "group",
       "items": [
         {
+          "questionId": "q1",
           "questionNumber": 27,
-          "text": "（1）题目 27：The changes include large-scale regularities known as ______.\n题目翻译：变化包括被称为 ______ 的大规模规律性。\n答案：sound laws\n解析：定位 Paragraph B 中 \"Such regular changes are often called sound laws\"。这种规律性变化通常被称为音律（sound laws），因此答案为 sound laws。",
-          "questionId": "q1"
+          "text": "题目翻译：众所周知，语言的发音会随时间变化。这些变化包括被称为 27 ______ 的大规模规律。\n答案：sound laws\n解析：定位句：Such regular changes are often called sound laws.（第1段）\n定位句翻译：这种规律性的变化常被称为“语音规律（sound laws）”。\n详细解释：题干说“large-scale regularities known as”，原文直接给定义：规律性的大范围变化叫 sound laws。严格满足 ≤3 words，且为原文原词。"
         },
         {
+          "questionId": "q2",
           "questionNumber": 28,
-          "text": "（2）题目 28：Secondly, there is the role of ______.\n题目翻译：其次，______ 的作用。\n答案：fashion\n解析：定位 Paragraph D 中 \"It is also possible that fashion plays a part in the process of change\"。时尚也可能在变化过程中发挥作用，因此答案为 fashion。",
-          "questionId": "q2"
+          "text": "题目翻译：其次，还有 28 ______ 的作用。某些群体的言语有声望，会被他人模仿。\n答案：fashion\n解析：定位句：It is also possible that fashion plays a part in the process of change.（第3段）\n定位句翻译：时尚/风尚也可能在变化过程中起作用。\n详细解释：空格后题干解释“某些群体有 prestige，会被模仿”，这正是原文第3段在讲：fashion 促进传播（prestigious people are imitated）。因此填 fashion。"
         },
         {
+          "questionId": "q3",
           "questionNumber": 29,
-          "text": "（3）题目 29：It has also been suggested that some changes are introduced by ______, who are unable to imitate speech in an exact way.\n题目翻译：也有人提出一些变化是由 ______ 引入的，他们无法准确模仿言语。\n答案：children\n解析：定位 Paragraph E 中 \"Children are unable to imitate speech perfectly\"。儿童无法完美模仿言语，因此答案为 children。",
-          "questionId": "q3"
+          "text": "题目翻译：也有人认为，一些变化是由 29 ______ 引入的，因为他们无法完全准确地模仿言语。\n答案：children\n解析：定位句：...the imitation of children is imperfect: they copy their parents' speech, but never reproduce it exactly.（第6段）\n定位句翻译：儿童的模仿并不完美：他们模仿父母说话，但从不可能完全一模一样地复现。\n详细解释：题干“unable to imitate speech in an exact way”=原文“never reproduce it exactly”。主语就是 children，一词满足字数限制。"
         },
         {
+          "questionId": "q4",
           "questionNumber": 30,
-          "text": "（4）题目 30：Finally, there is a factor referred to as the ______, by which the effort necessary to produce words is reduced.\n题目翻译：最后，有一个被称为 ______ 的因素，通过它减少了产生单词所需的努力。\n答案：principle of ease\n解析：定位 Paragraph F 中 \"One such force, which is often suggested, is known as the principle of ease\"。一种经常被建议的力量被称为省力原则（principle of ease），因此答案为 principle of ease。",
-          "questionId": "q4"
+          "text": "题目翻译：最后，还有一个被称为 30 ______ 的因素，它能减少发音所需的努力。\n答案：principle of ease\n解析：定位句：...is known as the principle of ease.（第7段）\n定位句翻译：...被称为“省力原则（principle of ease）”。\n详细解释：题干说“a factor referred to as the... by which effort... is reduced”，原文第7段直接命名该因素：principle of ease，并解释人会“走捷径/省力”。三词，原词。"
         }
       ],
       "questionRange": {
         "start": 27,
         "end": 30
-      },
-      "text": "题目 27：变化包括被称为 ______ 的大规模规律性。\n答案：sound laws\n解析：定位 Paragraph B 中 \"Such regular changes are often called sound laws\"。这种规律性变化通常被称为音律（sound laws），因此答案为 sound laws。\n题目 28：其次，______ 的作用。\n答案：fashion\n解析：定位 Paragraph D 中 \"It is also possible that fashion plays a part in the process of change\"。时尚也可能在变化过程中发挥作用，因此答案为 fashion。\n题目 29：也有人提出一些变化是由 ______ 引入的，他们无法准确模仿言语。\n答案：children\n解析：定位 Paragraph E 中 \"Children are unable to imitate speech perfectly\"。儿童无法完美模仿言语，因此答案为 children。\n题目 30：最后，有一个被称为 ______ 的因素，通过它减少了产生单词所需的努力。\n答案：principle of ease\n解析：定位 Paragraph F 中 \"One such force, which is often suggested, is known as the principle of ease\"。一种经常被建议的力量被称为省力原则（principle of ease），因此答案为 principle of ease。"
+      }
     },
     {
-      "sectionTitle": "2. 判断正误（Questions 31–37）",
+      "sectionTitle": "Questions 31–37 TRUE / FALSE / NOT GIVEN",
       "mode": "group",
       "items": [
         {
+          "questionId": "q5",
           "questionNumber": 31,
-          "text": "（1）题目 31：It is impossible to know how words used to be pronounced.\n题目翻译：不可能知道单词过去是如何发音的。\n答案：FALSE\n解析：定位 Paragraph A 中 \"These, combined with a knowledge of the mechanism of speech production, can often give us a very good idea of the pronunciation of an earlier age\"。这些证据通常能给我们一个非常好的早期发音概念，与题干矛盾，因此答案为 FALSE。",
-          "questionId": "q5"
+          "text": "题目翻译：不可能知道过去的词是如何发音的。\n答案：FALSE\n解析：定位句：...can often give us a very good idea of the pronunciation of an earlier age, though absolute certainty is never possible.（第1段）\n定位句翻译：这些证据往往能让我们对早期的发音有很好的了解，尽管绝对确定性永远不可能。\n详细解释：题干是“impossible to know”（完全不可能知道）。原文相反：often give us a very good idea（经常能给出很好的推断/了解），只是说不能“absolute certainty”。所以不是“完全不可能”，而是“无法100%确定”→ FALSE。常见陷阱：把“不能绝对确定”误读成“完全不知道”。"
         },
         {
+          "questionId": "q6",
           "questionNumber": 32,
-          "text": "（2）题目 32：Some languages appear to have changed more than others.\n题目翻译：一些语言似乎比另一些语言变化更多。\n答案：NOT GIVEN\n解析：文中未提及不同语言变化程度的比较，因此答案为 NOT GIVEN。",
-          "questionId": "q6"
+          "text": "题目翻译：有些语言似乎比其他语言变化更大。\n答案：NOT GIVEN\n解析：定位句：全文相关处只说“所有语言会变”“会有规律”“可解释一些原因”，没有比较不同语言谁变得更多。（通篇）\n详细解释：题干要求“比较程度（more than others）”。文章没有做“某些语言更易变/变化更大”的跨语言对比，也没有给任何语言变化幅度排行/趋势→ NOT GIVEN。"
         },
         {
+          "questionId": "q7",
           "questionNumber": 33,
-          "text": "（3）题目 33：Some changes in English were probably led by the middle classes.\n题目翻译：英语的一些变化可能由中产阶级引领。\n答案：TRUE\n解析：定位 Paragraph D 中 \"Some of the changes in accepted English pronunciation in the seventeenth and eighteenth centuries may have been introduced by the middle classes\"。17 和 18 世纪公认英语发音的一些变化可能是由中产阶级引入的，与题干一致，因此答案为 TRUE。",
-          "questionId": "q7"
+          "text": "题目翻译：英语中的一些变化很可能是由中产阶级带动的。\n答案：TRUE\n解析：定位句：...the increased power and wealth of the middle classes... probably carried elements of middle class dialect into upper class speech.（第3段）\n定位句翻译：中产阶级权力与财富的增加...很可能把中产阶级方言的某些成分带入了上层阶级的言语。\n详细解释：题干“probably led by the middle classes”≈原文“probably carried elements... into upper class speech”。这里明确把某些发音变化与中产阶级上升联系起来，并用 probably 对应题干的“probably”语气→ TRUE。"
         },
         {
+          "questionId": "q8",
           "questionNumber": 34,
-          "text": "（4）题目 34：Certain English sounds are difficult for all children to pronounce.\n题目翻译：某些英语发音对所有儿童来说都很难发音。\n答案：NOT GIVEN\n解析：文中提及儿童无法完美模仿言语，但未提及某些发音对所有儿童都难，因此答案为 NOT GIVEN。",
-          "questionId": "q8"
+          "text": "题目翻译：某些英语音对所有儿童来说都很难发音。\n答案：NOT GIVEN\n解析：定位句：原文只说：children imitate imperfectly（孩子模仿不完美），并未说“某些英语音很难”“all children”都难。（第6段）\n详细解释：题干焦点是“certain English sounds”“difficult to pronounce”“for all children”。原文没有“difficulty”概念，也没有指向“英语特定音素”，更没有“所有儿童”这一全称→ NOT GIVEN。陷阱：把“模仿不完美”偷换成“发音困难”。"
         },
         {
+          "questionId": "q9",
           "questionNumber": 35,
-          "text": "（5）题目 35：Scant is generally easier to pronounce than skamt.\n题目翻译：Scant 通常比 skamt 更容易发音。\n答案：TRUE\n解析：定位 Paragraph F 中 \"An economy of effort has thereby been achieved, because n and t are articulated in the same place\"。通过同化实现了省力，因为 n 和 t 在同一地方发音，说明 scant 比 skamt 更容易发音，与题干一致，因此答案为 TRUE。",
-          "questionId": "q9"
+          "text": "题目翻译：“scant”通常比“skamt”更容易发音。\n答案：TRUE\n解析：定位句：An economy of effort has thereby been achieved... The change from skamt to scant would be an example of assimilation...（第7段）\n定位句翻译：因此实现了省力...从 skamt 变成 scant 是一种同化（assimilation）的例子...\n详细解释：原文解释 skamt→scant 是因为 economy of effort / principle of ease：n 与 t 发音部位相同，比 m 更省力。题干“easier to pronounce”就是“需要更少努力”= economy of effort。虽原文没直接写“easier”，但给出明确因果：变化带来省力→可判断为 TRUE。"
         },
         {
+          "questionId": "q10",
           "questionNumber": 36,
-          "text": "（6）题目 36：The spelling of gnat is likely to change in the future.\n题目翻译：Gnat 的拼写未来可能会改变。\n答案：NOT GIVEN\n解析：文中提及 gnat 中的 g 曾经被发音但现在不发音，但未提及拼写未来可能改变，因此答案为 NOT GIVEN。",
-          "questionId": "q10"
+          "text": "题目翻译：gnat 的拼写未来很可能改变。\n答案：NOT GIVEN\n解析：定位句：原文只讲过去发音变化（g 变哑音/不再发），没有任何关于“未来拼写会不会改/likely to change spelling”的预测或观点→ NOT GIVEN。陷阱：读者可能会想“既然不发音就该改拼写”，但文章没说。\n详细解释：第8段只说过去 gnat 中 g 要发音，没有预测未来拼写是否会改变。"
         },
         {
+          "questionId": "q11",
           "questionNumber": 37,
-          "text": "（7）题目 37：The spelling of temporary no longer reflects its pronunciation.\n题目翻译：Temporary 的拼写不再反映其发音。\n答案：TRUE\n解析：定位 Paragraph G 中 \"A modern example is temporary, which in Britain is pronounced as if it were tempory\"。在英国，temporary 发音好像是 tempory，说明拼写不再反映发音，与题干一致，因此答案为 TRUE。",
-          "questionId": "q11"
+          "text": "题目翻译：temporary 的拼写不再反映它的发音。\n答案：TRUE\n解析：定位句：A modern example is temporary, which in Britain is pronounced as if it were tempory.（第8段）\n定位句翻译：一个现代的例子是 temporary，在英国的发音就好像它是 tempory 一样。\n详细解释：题干说“spelling no longer reflects pronunciation”。原文明确：发音像 tempory（少了一个音节/音节被省略），但拼写仍是 temporary→ 拼写与实际发音不匹配→ TRUE。"
         }
       ],
       "questionRange": {
         "start": 31,
         "end": 37
-      },
-      "text": "题目 31：不可能知道单词过去是如何发音的。\n答案：FALSE\n解析：定位 Paragraph A 中 \"These, combined with a knowledge of the mechanism of speech production, can often give us a very good idea of the pronunciation of an earlier age\"。这些证据通常能给我们一个非常好的早期发音概念，与题干矛盾，因此答案为 FALSE。\n题目 32：一些语言似乎比另一些语言变化更多。\n答案：NOT GIVEN\n解析：文中未提及不同语言变化程度的比较，因此答案为 NOT GIVEN。\n题目 33：英语的一些变化可能由中产阶级引领。\n答案：TRUE\n解析：定位 Paragraph D 中 \"Some of the changes in accepted English pronunciation in the seventeenth and eighteenth centuries may have been introduced by the middle classes\"。17 和 18 世纪公认英语发音的一些变化可能是由中产阶级引入的，与题干一致，因此答案为 TRUE。\n题目 34：某些英语发音对所有儿童来说都很难发音。\n答案：NOT GIVEN\n解析：文中提及儿童无法完美模仿言语，但未提及某些发音对所有儿童都难，因此答案为 NOT GIVEN。\n题目 35：Scant 通常比 skamt 更容易发音。\n答案：TRUE\n解析：定位 Paragraph F 中 \"An economy of effort has thereby been achieved, because n and t are articulated in the same place\"。通过同化实现了省力，因为 n 和 t 在同一地方发音，说明 scant 比 skamt 更容易发音，与题干一致，因此答案为 TRUE。\n题目 36：Gnat 的拼写未来可能会改变。\n答案：NOT GIVEN\n解析：文中提及 gnat 中的 g 曾经被发音但现在不发音，但未提及拼写未来可能改变，因此答案为 NOT GIVEN。\n题目 37：Temporary 的拼写不再反映其发音。\n答案：TRUE\n解析：定位 Paragraph G 中 \"A modern example is temporary, which in Britain is pronounced as if it were tempory\"。在英国，temporary 发音好像是 tempory，说明拼写不再反映发音，与题干一致，因此答案为 TRUE。"
+      }
     },
     {
-      "sectionTitle": "3. 选项匹配（Questions 38–40）",
+      "sectionTitle": "Questions 38–40 Matching (A–D)",
       "mode": "group",
       "items": [
         {
+          "questionId": "q12",
           "questionNumber": 38,
-          "text": "（1）题目 38：the b sound changing to a p sound at the end of words\n题目翻译：词尾 b 音变为 p 音\n答案：A\n解析：定位 Paragraph B 中 \"all the b sounds in a certain position (for example, at the end of a word) may change into p sounds. Such regular changes are often called sound laws\"。这是大规模变化（large-scale change）的例子，因此答案为 A。",
-          "questionId": "q12"
+          "text": "题目翻译：词尾的 b 音变成 p 音。\n答案：A\n解析：定位句：...all the b sounds in a certain position (for example, at the end of a word) may change into p sounds.（第1段）\n定位句翻译：某个特定位置（例如词尾）的所有 b 音可能变成 p 音。\n详细解释：这是第1段典型的“整体规律性音变”例子，属于 sound laws / large-scale regularities，对应选项 A large-scale change。不选 B/D/C：这里不是语言接触、也不是模仿时尚群体、也不是省力机制的具体例子，而是“普遍位置规律”式的音变。"
         },
         {
+          "questionId": "q13",
           "questionNumber": 39,
-          "text": "（2）题目 39：the melodic pronunciation of Welsh English\n题目翻译：威尔士英语的旋律发音\n答案：B\n解析：定位 Paragraph C 中 \"the very characteristic melody of Welsh English has been carried over from Welsh\"。威尔士英语的旋律是从威尔士语传承下来的，这是一种语言对另一种语言的影响（influence of one language on another），因此答案为 B。",
-          "questionId": "q13"
+          "text": "题目翻译：威尔士英语的旋律性发音（melodic pronunciation）。\n答案：B\n解析：定位句：...the influence of Welsh has affected the pronunciation of English, and the very characteristic melody of Welsh English has been carried over from Welsh.（第2段）\n定位句翻译：威尔士语影响了英语的发音；威尔士英语那种非常有特征的“旋律感”是从威尔士语延续过来的。\n详细解释：这句话把 Welsh English 的“melody”明确归因于 Welsh→English 的影响，因此匹配 B influence of one language on another。"
         },
         {
+          "questionId": "q14",
           "questionNumber": 40,
-          "text": "（3）题目 40：the disappearance of the t sound in Christmas\n题目翻译：Christmas 中 t 音的消失\n答案：C\n解析：定位 Paragraph G 中 \"At one time the t was pronounced in words like castle and Christmas... A sound may come to be pronounced less energetically... Sometimes a whole syllable is dropped out\"。这是省力（minimisation of effort）的例子，因此答案为 C。",
-          "questionId": "q14"
+          "text": "题目翻译：Christmas 里 t 音的消失。\n答案：C\n解析：定位句：At one time the t was pronounced in words like castle and Christmas...（第8段）+ A sound may come to be pronounced less energetically... In some positions a sound may disappear altogether.（第8段）\n定位句翻译：曾经 castle、Christmas 里的 t 是要发音的...某些音会变得不那么用力，某些位置甚至会完全消失。\n详细解释：第8段属于“省力/减少努力”的延伸例子：音变弱、音消失、音节省略，都是 minimisation of effort / principle of ease 这一类机制的体现，所以选 C。不选 A：A 是“b→p 这种大范围规律”那种 sound law 型例子；这里是“某些位置音消失”的省力现象。"
         }
       ],
       "questionRange": {
         "start": 38,
         "end": 40
-      },
-      "text": "题目 38：词尾 b 音变为 p 音\n答案：A\n解析：定位 Paragraph B 中 \"all the b sounds in a certain position (for example, at the end of a word) may change into p sounds. Such regular changes are often called sound laws\"。这是大规模变化（large-scale change）的例子，因此答案为 A。\n题目 39：威尔士英语的旋律发音\n答案：B\n解析：定位 Paragraph C 中 \"the very characteristic melody of Welsh English has been carried over from Welsh\"。威尔士英语的旋律是从威尔士语传承下来的，这是一种语言对另一种语言的影响（influence of one language on another），因此答案为 B。\n题目 40：Christmas 中 t 音的消失\n答案：C\n解析：定位 Paragraph G 中 \"At one time the t was pronounced in words like castle and Christmas... A sound may come to be pronounced less energetically... Sometimes a whole syllable is dropped out\"。这是省力（minimisation of effort）的例子，因此答案为 C。"
+      }
     }
   ]
-});
+}
+  );
 })(typeof window !== "undefined" ? window : globalThis);

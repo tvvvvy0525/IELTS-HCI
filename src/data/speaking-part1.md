@@ -1,3 +1,49 @@
+# Study
+1. Are you working or are you a student?
+2. What subjects are you studying?
+3. Do you like your subject? Have you always wanted to study this subject/these subjects?
+4. How do you usually spend your day when you're studying?
+5. Do you find it easy to organize your study time?
+6. Who helps you most in your studies?
+7. Do you study best in the morning or the afternoon? /Do you prefer to study in the mornings or in the afternoons?
+8. What technology do you use when you study?
+9. Why did you choose to study that subject?/Why did you choose to study those subjects?
+10. How much time do you spend on your studies each week?
+# Hometown
+1. Where is your hometown? Tell me about your hometown
+2. Did you learn about the history of your home town when you were at school?
+3. How long have you been living there?
+4. Is Your hometown a big city or a small place?
+5. Do you like your hometown?
+6. Is there anything you dislike about it?
+7. What's your hometown famous for?
+8. Are there many young people in your hometown?
+9. Is your hometown a good place for young people to pursue their careers? 
+# Area where you live
+1. Do you like the area that you live in?
+2. Where do you like to go in that area?
+3. Do you know any famous people in your area?
+4. What are some changes in the area recently?
+5. Do you know any of your neighbors?
+6. Are the people in your neighborhood nice and friendly?
+7. Do you live in a noisy or quiet area?
+# Accommodation/place where you live
+1. What kind of house or flat do you want to live in in the future?
+2. What's your favorite room in your apartment or house?
+3. Do you live in a house or an apartment/flat?
+4. What makes you feel pleasant in your home?
+5. Do you think it is important to live in a comfortable environment?
+6. What can you see outside the window?
+7. What part of your home do you like the most?
+8. Please describe the room you live in.
+9. Are the transport facilities to your home very good?
+10. What do you usually do in your house/flat/room?
+11. Which room does your family spend most of the time in?
+12. Can you describe the place where you live?/What kind of housing/accommodation do you live in?
+13. What's the difference between where you are living now and where you have lived in the past?
+14. Do you plan to live there for a long time?
+15. How long have you lived there?
+16. Who do you live with?
 # Pets and Animals
 1. What's your favourite animal? Why?
 2. Where do you prefer to keep your pet, indoors or outdoors? 
@@ -8,26 +54,11 @@
 2. What kind of food did you like when you were young?
 3. Do you eat different foods at different times of the year?
 4. Has your favourite food changed since you were a child? 
-# Day off
-1. When was the last time you had a few days off?
-2. What do you usually do when you have days off?
-3. Do you usually spend your days off with your parents or with your friends?
-4. What would you like to do if you had a day off tomorrow? 
 # Sports Team
 1. Have you ever been part of a sports team?
 2. Are team sports popular in your culture?
 3. Do you like watching team games? Why?
 4. What are the differences between team sports and individual sports? 
-# Keys
-1. Do you always bring a lot of keys with you? 
-2. Have you ever lost your keys?
-3. Do you often forget the keys and lock yourself ？
-4. Do you think it's a good idea to leave your keys with a neighbour?
-# Dreams
-1. Can you remember the dreams you had?
-2. Do you share your dreams with others?
-3. Do you think dreams have special meanings?
-4. Do you want to make your dreams come true? 
 # Walking
 1. Do you walk a lot? 
 2. Did you often go outside to have a walk when you were a child?
@@ -79,6 +110,7 @@
 1. Do you like taking pictures of different views? 
 2. Do you prefer views in urban areas or rural areas?
 3. Do you prefer views in your own country or in other countries?
+4. Have you seen an unforgettable and beautiful view or scenery?
 # Life Stages
 1. What did you often do with your friends in your childhood?
 2. What do you think is the most important at the moment?
@@ -86,92 +118,103 @@
 4. How do people remember each stage of their lives?
 5. Do you enjoy being the age you are now?
 6. At what age do you think people are the happiest?
-# Daily Routine
-1. What is your daily study routine?
-2. Have you ever changed your routine?
-3. Do you think it is important to have a daily routine for your study? 
-4. What part of your day do you like best? 
-5. Do you often go to bed late or early? 
-# Plants
-1. Do you keep plants at home?
-2. What plant did you grow when you were young? 
-3. Do you know anything about growing a plant?
-4. Do Chinese people send plants as gifts?
-# Public Places
-1. Have you ever talked with someone you don't know in public places?
-2. Do you wear headphones in public places? 
-3. Would you like to see more public places near where you live?
-4. Do you often go to public places with your friends?
-# Rules
-1. Are there any rules for students at your school? 
-2. Do you think students would benefit more from more rules?
-3. Have you ever had a really dedicated teacher?
-4. Do you prefer to have more or fewer rules at school?
-5. Do you prefer to have more or fewer rules at school?
-6. Would you like to work as a teacher in a rule-free school?
-# Shoes
-1. Do you like buying shoes? How often?
-2. Have you ever bought shoes online?
-3. How much money do you usually spend on shoes?
-4. Which do you prefer, fashionable shoes or comfortable shoes?
-# Doing Something Well
-1. Do you have an experience that you did something well? 
-2. Do you have an experience that your teacher thought you did a good job?
-3. Do you often tell your friends when they do something well?
-# Crowded Place
-1. ls the city where you live crowded?
-2. ls there a crowded place near where you live?
-3. Do you like crowded places?
-4. Do most people like crowded places?
-5. When was the last time you were in a crowded place? 
-# Going Out
-1. Do you bring food or snacks with you when going out?
-2. Do you often bring cash with you?
-3. Do you always take your mobile phone with you when going out?
-4. How often do you use cash?
-# Staying With Old People
-1. Have you ever worked with old people?
-2. Are you happy to work with people who are older than you?
-3. What are the benefits of being friends with or working with old people? 
-4. Do you enjoy spending time with old people? 
-# Growing Vegetables/Fruits
-1. Are you interested in growing vegetables and fruits?
-2. ls growing vegetables popular in your country?
-3. Do many people grow vegetables in your city?
-4. Do you think it's easy to grow vegetables?
-5. Should schools teach students how to grow vegetables? 
-# Chatting
-1. Do you like chatting with friends?
-2. What do you usually chat about with friends?
-3. Do you prefer to chat with a group of people or with only one friend?
-4. Do you prefer to communicate face-to-face or viasocial media?
-5. Do you argue with friends?
-# Borrowing/Lending
-1. Have you borrowed books from others?
-2. Have you ever borrowed money from others?
-3. Do you like to lend things to others?
-4. How do you feel when people don't return things they borrowed from you?
-5. Do you mind if others borrow money from you? 
-# Adventisement
-1. ls there an advertisement that made an impression on you when you were a  child?
-2. Do you see a lot of advertising on trains or other transport?
-3. Do you like advertisements? 
-4. What kind of advertising do you like?
-5. Do you often see advertisements when you are on your phone or computer?
-# Museum
-1. Do you think museums are important?
-2. Are there many museums in your hometown?
-3. Do you often visit a museum?
-4. When was the last time you visited a museum? 
-# Having a Break
-1. How often do you take a rest or a break? 
-2. What do you usually do when you are resting?
-3. Do you take a nap when you are taking your rest?
-4. How do you feel after taking a nap?
-# Sharing
-1. Did your parents teach you to share when you were a child?
-2. What kind of things do you like to share with others?
-3. What kind of things are not suitable for sharing?
-4. Do you have anything to share with others recently?
-5. Who is the first person you would like to share good news with?
-6. Do you prefer to share news with your friends or your parents?
+# Mirrors
+1. Do you like looking at yourself in the mirror? How often?
+2. Have you ever bought mirrors?
+3. Do you usually take a mirror with you?
+4. Would you use mirrors to decorate your room?
+# Teachers
+1. Do you have a favorite teacher?
+2. Do you want to be a teacher in the future?
+3. Do you have a teacher from your past that you still remember? 
+4. Are you still in touch with your primary school teachers?
+5. In what way has your favourite teacher helped you?
+6. Do you like your primary school teachers more than your high school teachers? 
+# Social media
+1. Have you ever posted anything on social media?
+2. When did you start using social media?
+3. Do you think you spend too much time on social media?
+4. Do your friends use social media? 
+5. What do people often do on social media?
+# Music
+1. Do you prefer sad or happy music?
+2. Does happy music make you feel more excited? 
+3. Have you taken any music classes?
+4. Do you listen to music while doing other things?
+# Tideness
+1. Do you like to keep things tidy? 
+2. Did you use to keep your room tidy as a child? 
+3. How do you keep your work or study space tidy?
+4. Do you think that it is necessary to be tidy?
+# Website
+1. What kinds of websites do you often visit?
+2. What is your favourite website?
+3. Are there any changes to the websites you often visit? 
+4. What kinds of websites are popular in your country?
+5. Do you prefer getting information from websites or books?
+6. Would you like to have your own website?
+7. What have you learned from websites that help with your life or studies?
+# Watch
+1. Do you wear a watch?
+2. Have you ever got a watch as a gift?
+3. Why do some people wear expensive watches?
+4. Do you think it is important to wear a watch? Why?
+# Shopping
+1. Do you like shopping?
+2. How often do you go shopping?
+3. Do you prefer online shopping or in-store shopping? 
+4. Have you ever returned anything you bought online?
+# Cars
+1. Did you enjoy traveling by car when you were a kid?
+2. What types of cars do you like?
+3. Do you prefer to be a driver or a passenger?
+4. What do you usually do when there is a traffic jam?
+5. Do you think car colours are important?
+6. Will you buy an expensive car in the future?
+# Public Gardens and Parks
+1. Did you like going to parks as a child?
+2. Do you still like going to parks now?
+3. Would you like to see more parks in your city?
+4. Are there any parks you want to go to in the future? 
+5. Would you prefer to play in a personal garden or public garden?
+6. How are the parks today different from those you visited as a kid?
+7. What do you like to do when visiting a park?
+8. Would you like to play in a public garden or park?
+# Science
+1. Do you like science?
+2. When did you start to learn about science?
+3. Which science subject is interesting to you?
+4. What kinds of interesting things have you done with science?
+5. Do you like watching science TV programs?
+6. Do Chinese people often visit science museums? 
+# Outer space and stars
+1. Have you ever learnt about outer space and stars? 
+2. Do you like science fiction movies?Why?
+3. Do you want to know more about outer space?
+4. Do you want to go into outer space in the future?
+# Singing
+1. Do you like singing? Why?
+2. Have you ever learnt how to sing?
+3. Who do you want to sing for?
+4. Do you think singing can bring happiness to people?
+5. Do you like listening to others singing? 
+6. Have you ever taken a singing class?
+# Clothing
+1. What kind of clothes do you like to wear?
+2. Do you prefer to wear comfortable and casual clothes or smart clothes? 
+3. Do you like wearing T-shirts?
+4. Do you spend a lot of time choosing clothes?
+5. Do you wear different styles of clothes on weekdays and weekends? 
+6. What colour clothes do you like?
+# Jokes & Comedies
+1. Are you good at telling jokes?
+2. Do your friends like to tell jokes?
+3. Do you like to watch comedies?
+4. Have you ever watched a live show?
+5. Are comedy shows popular in your country? 
+# Headphones
+1. Do you use headphones? 
+2. What type of headphones do you use? 
+3. When would you use headphones?
+4. In what conditions would you not use headphones?
+5. Is wearing headphones comfortable? 

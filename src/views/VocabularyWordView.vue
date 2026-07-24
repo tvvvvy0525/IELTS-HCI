@@ -92,8 +92,21 @@ const router = useRouter();
 // 获取路由参数中的 ID
 const wordId = computed(() => Number(route.params.id));
 
-// 获取单词静态数据
-const word = computed(() => vocabularyNormalize.getWordById(wordId.value));
+// 获取单词数据：静态词库优先，未命中时回退到用户生词本
+const word = computed(() => {
+  const baseWord = vocabularyNormalize.getWordById(wordId.value);
+  if (baseWord) return baseWord;
+
+  const customWord = (vocabularyStore.state.customWords || []).find((item) => Number(item.id) === wordId.value);
+  if (!customWord) return null;
+
+  return {
+    ...customWord,
+    topic: customWord.topic || '自定义',
+    primaryWord: Array.isArray(customWord.word) ? customWord.word[0] : customWord.word,
+    allSpellings: Array.isArray(customWord.word) ? customWord.word : [customWord.word],
+  };
+});
 
 // 获取当前单词的学习状态
 const currentStatus = computed(() => {

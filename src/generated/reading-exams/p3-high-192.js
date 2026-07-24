@@ -81,14 +81,14 @@
     "q8": "C",
     "q9": "microscope",
     "q10": "concepts",
-    "q11": "the computer",
+    "q11": "computer",
     "q12": "spectral analysis",
     "q13": "table",
     "q14": "C"
   },
   "sourceRefs": {
     "shuiHtml": "睡着过项目组/2. 所有文章(11.20)[192篇]/99. P3 - Voynich Manuscript 伏尼契手稿【高】/99. P3 - Voynich Manuscript 伏尼契手稿【高】.html",
-    "shuiPdf": "睡着过项目组/2. 所有文章(11.20)[192篇]/99. P3 - Voynich Manuscript 伏尼契手稿【高】/99. P3 - Voynich Manuscript 伏尼契手稿【高】.pdf",
+    "pdf": "睡着过项目组/2. 所有文章(11.20)[192篇]/99. P3 - Voynich Manuscript 伏尼契手稿【高】/99. P3 - Voynich Manuscript 伏尼契手稿【高】.pdf",
     "ieltsHtml": "IELTS/P3/Voynich Manuscript.html"
   },
   "audit": {
@@ -130,5 +130,5 @@
     "q14": "40"
   }
 }
-);
+  );
 })(typeof window !== "undefined" ? window : globalThis);

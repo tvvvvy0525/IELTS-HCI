@@ -54,33 +54,40 @@
       </footer>
 
       <section v-if="isSubmitted && explanationPanelExpanded" class="explanation-panel">
+        <div v-if="examData?.questionOrder?.length" class="explanation-switcher">
+          <div class="explanation-switcher-copy">
+            <span>切换解析</span>
+            <small>仅切换解析</small>
+          </div>
+          <div class="explanation-tabs">
+            <button
+              v-for="qId in examData?.questionOrder"
+              :key="qId"
+              class="explanation-tab"
+              :class="{ 
+                active: activeExplanationQuestionId === qId,
+                'tab-correct': gradingResult[qId] === true,
+                'tab-incorrect': gradingResult[qId] === false
+              }"
+              type="button"
+              @click="activeExplanationQuestionId = qId"
+            >
+              第 {{ examData?.questionDisplayMap?.[qId] || qId.replace('q', '') }} 题
+            </button>
+          </div>
+        </div>
+
         <div class="explanation-card">
           <div class="explanation-header">
             <div>
               <h3>题目解析</h3>
-              <p>提交后可按题号查看对应答案解释。</p>
+              <p v-if="activeExplanationQuestionId">当前显示第 {{ examData?.questionDisplayMap?.[activeExplanationQuestionId] || activeExplanationQuestionId.replace('q', '') }} 题答案解释。</p>
+              <p v-else>选择上方题号查看对应答案解释。</p>
             </div>
           </div>
 
           <div v-if="examData?.questionOrder?.length" class="explanation-body">
-            <div class="explanation-tabs">
-              <button
-                v-for="qId in examData?.questionOrder"
-                :key="qId"
-                class="explanation-tab"
-                :class="{ 
-                  active: activeExplanationQuestionId === qId,
-                  'tab-correct': gradingResult[qId] === true,
-                  'tab-incorrect': gradingResult[qId] === false
-                }"
-                type="button"
-                @click="activeExplanationQuestionId = qId"
-              >
-                第 {{ examData?.questionDisplayMap?.[qId] || qId.replace('q', '') }} 题
-              </button>
-            </div>
-
-            <div class="explanation-detail" style="margin-top: 12px;">
+            <div class="explanation-detail">
               <div v-if="activeExplanationQuestionId && gradingResult[activeExplanationQuestionId] === false" class="override-controls" style="margin-bottom: 12px;">
                 <button 
                   class="footer-btn" 
@@ -143,27 +150,26 @@
       @mouseenter="isMousingOverPopover = true"
       @mouseleave="isMousingOverPopover = false; clearHoverState()"
     >
-      <!-- 单词与词性 -->
-      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; border-bottom: 1px solid #475569; padding-bottom: 4px; gap: 12px;">
-        <strong style="font-size: 1.1rem; color: #f8fafc;">{{ selectedWord }}</strong>
-        <span v-if="aiWordInfo.pos" style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">{{ aiWordInfo.pos }}</span>
+      <!-- 单词 -->
+      <div class="popover-word-title">
+        {{ selectedWord }}
       </div>
       
       <!-- 释义 -->
-      <p style="margin: 6px 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.4;">
-        {{ aiWordInfo.meaning }}
+      <p class="popover-meaning">
+        <span v-if="wordInfo.pos" class="popover-pos">{{ wordInfo.pos }}</span>
+        <span>{{ wordInfo.meaning }}</span>
       </p>
       
       <!-- 操作按钮 -->
-      <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+      <div class="popover-actions">
         <button 
           class="popover-btn" 
           @click="addSelectedWordToNotebook"
-          :disabled="isAiLoading"
-          style="padding: 3px 8px; font-size: 0.8rem; background: #38bdf8; color: #0f172a; border-radius: 4px; font-weight: 600; cursor: pointer;"
-          :style="{ opacity: isAiLoading ? 0.6 : 1, cursor: isAiLoading ? 'not-allowed' : 'pointer' }"
+          :disabled="isWordLoading"
+          :style="{ opacity: isWordLoading ? 0.6 : 1, cursor: isWordLoading ? 'not-allowed' : 'pointer' }"
         >
-          <span style="margin-right: 2px;">+</span>加入生词本
+          加入生词本
         </button>
       </div>
     </div>
@@ -176,7 +182,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, computed, nextTick, watch } from 'vue'
 import { vocabularyStore } from '../../utils/vocabularyStore.js'
-import { explainWordInContext } from '../../utils/writingAiClient.js'
+import { lookupWordInContext } from '../../utils/localDictionary.js'
 import { useRoute, useRouter } from 'vue-router'
 import NextActionPanel from '../../components/NextActionPanel.vue'
 import { saveExamRecord } from '../../utils/examHistory.js'
@@ -216,8 +222,8 @@ let hoverTimer = null
 let hideTimer = null
 const currentHoverWord = ref('')
 const isMousingOverPopover = ref(false)
-const aiWordInfo = ref({ pos: '', meaning: '', example: '' })
-const isAiLoading = ref(false)
+const wordInfo = ref({ pos: '', meaning: '', example: '' })
+const isWordLoading = ref(false)
 const loaded = ref(false)
 const isDark = ref(false)
 
@@ -273,7 +279,7 @@ const nextActions = computed(() => ([
   {
     label: '再练一套',
     variant: 'primary',
-    to: { path: `/exam/reading/${examId.value}`, query: { reset: 'true' } },
+    to: '/exam/reading',
   },
   {
     label: '查看记录',
@@ -304,10 +310,22 @@ function clampResultPanelHeight(height) {
   return Math.min(Math.max(height, MIN_RESULT_PANEL_HEIGHT), maxHeight)
 }
 
-const explanationModules = import.meta.glob('../../../generated/reading-explanations/*.js')
+const examModules = import.meta.glob('../../generated/reading-exams/*.js')
+const explanationModules = import.meta.glob('../../generated/reading-explanations/*.js')
+
+async function loadReadingExamScript(id) {
+  const path = `../../generated/reading-exams/${id}.js`
+  const loadModule = examModules[path]
+
+  if (!loadModule) {
+    throw new Error(`Reading exam not found in glob for exam: ${id}`)
+  }
+
+  await loadModule()
+}
 
 async function loadReadingExplanationScript(id) {
-  const path = `../../../generated/reading-explanations/${id}.js`
+  const path = `../../generated/reading-explanations/${id}.js`
   const loadModule = explanationModules[path]
   
   if (loadModule) {
@@ -380,7 +398,7 @@ async function loadExamData(targetExamId) {
     explanationData.value = explanationCache[resolvedExamId] || explanationCache[targetExamId] || null
 
     if (!examData.value) {
-      await import(`../../../generated/reading-exams/${resolvedExamId}.js`)
+      await loadReadingExamScript(resolvedExamId)
     }
 
     if (!explanationData.value) {
@@ -697,16 +715,16 @@ function handleMouseMove(e) {
         selectedWord.value = word
         showPopoverAtRange(range)
         
-        // 触发 AI 查词
-        isAiLoading.value = true
-        aiWordInfo.value = { pos: '', meaning: '正在通过 AI 解析语境释义...', example: '' }
+        // 触发本地词典查词
+        isWordLoading.value = true
+        wordInfo.value = { pos: '', meaning: '正在查询本地词典释义...', example: '' }
         try {
-          const info = await explainWordInContext(word, sentence)
-          aiWordInfo.value = info
+          const info = await lookupWordInContext(word, sentence)
+          wordInfo.value = info
         } catch (err) {
-          aiWordInfo.value = { pos: '-', meaning: '解析失败: ' + err.message, example: '' }
+          wordInfo.value = { pos: '-', meaning: '查词失败: ' + err.message, example: '' }
         } finally {
-          isAiLoading.value = false
+          isWordLoading.value = false
         }
       }, 1000)
     }
@@ -834,9 +852,9 @@ function addSelectedWordToNotebook() {
   
   vocabularyStore.addCustomWord({
     word: cleanedWord,
-    pos: aiWordInfo.value.pos || 'n.',
-    meaning: aiWordInfo.value.meaning || '划词添加',
-    example: aiWordInfo.value.example || '',
+    pos: wordInfo.value.pos || 'n.',
+    meaning: wordInfo.value.meaning || '划词添加',
+    example: wordInfo.value.example || '',
     topic: '阅读练习'
   })
   
@@ -1363,7 +1381,41 @@ const scrollToQuestion = (qId) => {
   background: var(--bg, #f7f6fa);
 }
 
+.explanation-switcher {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  background: color-mix(in srgb, var(--bg, #f7f6fa) 92%, white);
+  border-bottom: 1px solid var(--border, #e3e0ee);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.explanation-switcher-copy {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 122px;
+  color: var(--text);
+}
+
+.explanation-switcher-copy span {
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.explanation-switcher-copy small {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
 .explanation-card {
+  margin-top: 10px;
   border: 1px solid var(--border, #e3e0ee);
   border-radius: 14px;
   background: var(--surface, #ffffff);
@@ -1400,18 +1452,30 @@ const scrollToQuestion = (qId) => {
 .explanation-tabs {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 1px 0 3px;
+  scrollbar-width: thin;
 }
 
 .explanation-tab {
   border: 1px solid var(--border, #e3e0ee);
   background: var(--bg, #f7f6fa);
   color: var(--text);
-  border-radius: 999px;
-  padding: 8px 12px;
-  font-weight: 600;
+  border-radius: 7px;
+  padding: 5px 10px;
+  min-height: 30px;
+  font-size: 0.82rem;
+  font-weight: 750;
   cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.16s;
+}
+
+.explanation-tab:hover {
+  transform: translateY(-1px);
 }
 
 .explanation-tab.tab-correct {
@@ -1840,34 +1904,76 @@ const scrollToQuestion = (qId) => {
 
 .word-selector-popover {
   position: absolute;
-  background: #1e293b;
-  color: white;
-  padding: 5px 10px;
-  border-radius: 6px;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  background: #ffffff;
+  color: #172033;
+  padding: 12px;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16), 0 3px 10px rgba(15, 23, 42, 0.08);
   z-index: 10000;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
+  min-width: 220px;
 }
 
 .word-selector-popover::after {
   content: '';
   position: absolute;
-  bottom: -4px;
+  bottom: -6px;
   left: 50%;
   transform: translateX(-50%);
-  border-width: 4px 4px 0;
+  border-width: 6px 6px 0;
   border-style: solid;
-  border-color: #1e293b transparent;
+  border-color: #ffffff transparent;
   display: block;
   width: 0;
 }
 
+.popover-word-title {
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.popover-meaning {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: #334155;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.popover-pos {
+  flex: 0 0 auto;
+  color: #2563eb;
+  font-weight: 760;
+}
+
+.popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
 .word-selector-popover .popover-btn {
-  background: none;
-  border: none;
-  color: white;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
   cursor: pointer;
   display: flex;
+  align-items: center;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.word-selector-popover .popover-btn:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
 }
 </style>

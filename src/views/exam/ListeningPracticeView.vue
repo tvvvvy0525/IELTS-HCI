@@ -26,7 +26,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import NextActionPanel from '../../components/NextActionPanel.vue'
 import {
   buildListeningHistoryTitle,
@@ -38,7 +38,6 @@ import { normalizeListeningAssetPath } from '../../utils/listeningAssetPath.js'
 import { isMockMode, getNextMockRoute } from '../../utils/mockTestFlow.js'
 
 const route = useRoute()
-const router = useRouter()
 const encodedPath = typeof route.query.path === 'string' ? route.query.path : ''
 const encodedTitle = route.query.title
 const examId = route.params.id
@@ -52,7 +51,7 @@ const nextActions = computed(() => ([
   {
     label: '再练一套',
     variant: 'primary',
-    onClick: retryListening,
+    to: '/exam/listening',
   },
   {
     label: '查看记录',
@@ -147,12 +146,6 @@ const saveToHistory = (data) => {
   } catch (e) {
     console.error("Failed to save listening history:", e)
   }
-}
-
-function retryListening() {
-  latestResult.value = null
-  currentSessionTimestamp = null
-  iframeRenderKey.value += 1
 }
 
 // 监听来自 iframe 的消息
@@ -431,13 +424,39 @@ const onIframeLoad = () => {
           tryNotify();
         };
 
-        // 监听“完成”按钮点击
-        document.addEventListener('click', function(e) {
-          if (e.target.closest('#finish-btn')) {
-            setTimeout(() => {
+        function shouldNotifyAfterFinishClick(target) {
+          const finishButton = target.closest('#finish, #finish-btn, [data-action="finish"]');
+          if (finishButton) return true;
+          const button = target.closest('button');
+          return !!button && /^(finish|submit|完成|提交)$/i.test((button.textContent || '').trim());
+        }
+
+        function notifyAfterReviewRendered() {
+          setTimeout(() => {
+            const isReviewing = !!document.querySelector('.results-table') || window.App?.state?.isReviewing === true;
+            if (isReviewing) {
               window.waitAndNotifyParent();
-            }, 250);
+            }
+          }, 250);
+        }
+
+        // 监听“完成/提交”按钮点击
+        document.addEventListener('click', function(e) {
+          if (shouldNotifyAfterFinishClick(e.target)) {
+            notifyAfterReviewRendered();
           }
+        });
+
+        ['finishTest', 'toggleFinishMode'].forEach(function(name) {
+          const original = window[name];
+          if (typeof original !== 'function' || original.__codexWrapped) return;
+          const wrapped = function() {
+            const result = original.apply(this, arguments);
+            notifyAfterReviewRendered();
+            return result;
+          };
+          wrapped.__codexWrapped = true;
+          window[name] = wrapped;
         });
 
         document.addEventListener('input', function() {
@@ -497,6 +516,30 @@ const onIframeLoad = () => {
         const style = document.createElement('style');
         style.textContent = \`
           .header-controls { align-items: center; }
+          .review-table.results-table {
+            table-layout: fixed !important;
+            min-width: 760px;
+          }
+          .review-table.results-table th:first-child,
+          .review-table.results-table td:first-child {
+            width: 72px !important;
+            min-width: 72px !important;
+            max-width: 72px !important;
+            white-space: nowrap !important;
+            text-align: center !important;
+          }
+          .review-table.results-table th:nth-child(2),
+          .review-table.results-table td:nth-child(2) {
+            width: 130px !important;
+          }
+          .review-table.results-table th:nth-child(3),
+          .review-table.results-table td:nth-child(3) {
+            width: 220px !important;
+          }
+          .review-table.results-table th:nth-child(4),
+          .review-table.results-table td:nth-child(4) {
+            width: 180px !important;
+          }
           .results-table tr { cursor: pointer !important; user-select: none; }
           .results-table tr:hover { background: rgba(124, 58, 237, 0.08) !important; }
           .results-table::after {
@@ -515,7 +558,12 @@ const onIframeLoad = () => {
       const originalConfirm = win.confirm
       win.confirm = () => true
       setTimeout(() => {
-        doc.getElementById('finish-btn')?.click()
+        const finishButton = doc.getElementById('finish') || doc.getElementById('finish-btn')
+        if (finishButton) {
+          finishButton.click()
+        } else {
+          win.finishTest?.()
+        }
         setTimeout(() => {
           win.confirm = originalConfirm
         }, 600)

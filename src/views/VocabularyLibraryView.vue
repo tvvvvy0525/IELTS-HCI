@@ -1,5 +1,7 @@
 <template>
   <div class="vocabulary-library">
+    <VocabularyDictionaryPanel />
+
     <!-- 顶部工具栏：搜索与筛选 -->
     <div class="toolbar card">
       <div class="search-wrap">
@@ -71,6 +73,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
+import VocabularyDictionaryPanel from '../components/VocabularyDictionaryPanel.vue';
 import { vocabularyNormalize } from '../utils/vocabularyNormalize.js';
 import { vocabularyStore } from '../utils/vocabularyStore.js';
 
@@ -84,10 +87,20 @@ const currentStatusFilter = ref('all');
 const pageSize = ref(60);
 const currentPage = ref(1);
 
+const allLibraryWords = computed(() => [
+  ...vocabularyNormalize.getFlatList(),
+  ...(vocabularyStore.state.customWords || []).map((word) => ({
+    ...word,
+    topic: word.topic || '自定义',
+    primaryWord: Array.isArray(word.word) ? word.word[0] : word.word,
+    allSpellings: Array.isArray(word.word) ? word.word : [word.word],
+  })),
+]);
+
 // 状态过滤器定义
 const statusFilters = computed(() => {
   const states = vocabularyStore.state.wordStates;
-  const flatList = vocabularyNormalize.getFlatList();
+  const flatList = allLibraryWords.value;
   
   const counts = {
     all: flatList.length,
@@ -117,7 +130,7 @@ const statusFilters = computed(() => {
 
 // 核心过滤逻辑
 const filteredWords = computed(() => {
-  let list = vocabularyNormalize.getFlatList();
+  let list = allLibraryWords.value;
   
   // 1. 关键词搜索
   if (searchQuery.value) {
