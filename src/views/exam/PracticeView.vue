@@ -300,6 +300,30 @@ function getQuestionGroupHtml(group) {
   return group?.bodyHtml || group?.leadHtml || examData.value?.meta?.questionIntroHtml || ''
 }
 
+function normalizeReadingExamPayload(payload) {
+  if (!payload) return payload
+
+  const introHtml = payload.meta?.questionIntroHtml || ''
+  const groups = Array.isArray(payload.questionGroups) ? payload.questionGroups : []
+
+  for (const group of groups) {
+    if (!group?.bodyHtml && (group?.leadHtml || introHtml)) {
+      group.bodyHtml = group.leadHtml || introHtml
+    }
+  }
+
+  if (!groups.length && introHtml) {
+    payload.questionGroups = [{
+      groupId: 'question-intro',
+      kind: 'html',
+      questionIds: payload.questionOrder || [],
+      bodyHtml: introHtml,
+    }]
+  }
+
+  return payload
+}
+
 function getReadingExamCache() {
   if (typeof window === 'undefined') return {}
   window.__READING_EXAM_CACHE__ ||= {}
@@ -371,9 +395,10 @@ function resetReadingViewState() {
 function registerReadingDataTargets(targetExamId, resolvedExamId, requestToken) {
   window.__READING_EXAM_DATA__ = {
     register: (id, payload) => {
-      getReadingExamCache()[id] = payload
+      const normalizedPayload = normalizeReadingExamPayload(payload)
+      getReadingExamCache()[id] = normalizedPayload
       if (requestToken === loadRequestToken && (id === targetExamId || id === resolvedExamId)) {
-        examData.value = payload
+        examData.value = normalizedPayload
       }
     },
   }
@@ -401,7 +426,7 @@ async function loadExamData(targetExamId) {
   registerReadingDataTargets(targetExamId, resolvedExamId, requestToken)
 
   try {
-    examData.value = examCache[resolvedExamId] || examCache[targetExamId] || null
+    examData.value = normalizeReadingExamPayload(examCache[resolvedExamId] || examCache[targetExamId] || null)
     explanationData.value = explanationCache[resolvedExamId] || explanationCache[targetExamId] || null
 
     if (!examData.value) {
