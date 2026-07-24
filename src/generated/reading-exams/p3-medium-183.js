@@ -3,7 +3,7 @@
   if (!global.__READING_EXAM_DATA__ || typeof global.__READING_EXAM_DATA__.register !== "function") {
     throw new Error("reading_exam_registry_missing");
   }
-  global.__READING_EXAM_DATA__.register("p3-medium-183", {
+  const exam = {
   "schemaVersion": "ReadingExamSourceV1",
   "examId": "p3-medium-183",
   "meta": {
@@ -107,5 +107,11 @@
     "q13": "39",
     "q14": "40"
   }
-});
+};
+
+if (exam.questionGroups?.[0] && !exam.questionGroups[0].bodyHtml) {
+  exam.questionGroups[0].bodyHtml = exam.questionGroups[0].leadHtml || exam.meta?.questionIntroHtml || "";
+}
+
+global.__READING_EXAM_DATA__.register("p3-medium-183", exam);
 })(typeof window !== "undefined" ? window : globalThis);
