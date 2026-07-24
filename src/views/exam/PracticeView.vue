@@ -602,6 +602,10 @@ function persistReadingAnnotations(targetExamId = examId.value) {
   persistReadingDraft(targetExamId)
 }
 
+function hasQuestionPaneContent(html) {
+  return /<(input|textarea)\b/i.test(html) || /data-question=/.test(html) || /Questions?\s+\d+/i.test(html)
+}
+
 function restoreReadingAnnotations(targetExamId = examId.value) {
   const savedDraft = getReadingDraftState(targetExamId)
   const savedState = getReadingAnnotationState(targetExamId)
@@ -614,8 +618,9 @@ function restoreReadingAnnotations(targetExamId = examId.value) {
     leftPane.innerHTML = savedDraft.leftPaneHtml || savedState.leftPaneHtml
   }
 
-  if (rightPane && (savedDraft.rightPaneHtml || savedState.rightPaneHtml)) {
-    rightPane.innerHTML = savedDraft.rightPaneHtml || savedState.rightPaneHtml
+  const savedRightPaneHtml = savedDraft.rightPaneHtml || savedState.rightPaneHtml
+  if (rightPane && savedRightPaneHtml && hasQuestionPaneContent(savedRightPaneHtml)) {
+    rightPane.innerHTML = savedRightPaneHtml
   }
 
   Object.entries(savedDraft.textAnswers).forEach(([name, value]) => {
