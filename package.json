@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node --max-old-space-size=4096 ./node_modules/vite/bin/vite.js build",
+    "data:speaking-part2": "node scripts/extract-speaking-part2.js",
     "preview": "vite preview"
   },
   "dependencies": {

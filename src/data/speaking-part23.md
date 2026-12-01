@@ -9,12 +9,12 @@ Describe your perfect job. You should say:
 
 ## P3
 
-- Whatjobsdochildrenwanttodowhentheygrowup?
-- Whatshouldpeopleconsiderwhenchoosingjobs?
-- Issalarythemainreasonpeoplechooseacertainjob?
-- Dopeople'sidealjobschangeastheygrowup?
-- Whatkindofjobcanbecalleda'dreamjob'?
-- Whatkindofjobsarethemostpopularinyourcountry?
+- What jobs do children want to do when they grow up?
+- What should people consider when choosing jobs?
+- Is salary the main reason people choose a certain job?
+- Do people's ideal jobs change as they grow up?
+- What kind of job can be called a 'dream job'?
+- What kind of jobs are the most popular in your country?
 
 # 想见的名人
 
@@ -26,12 +26,12 @@ Describe a famous person you would like to meet.You should say:
 
 ## P3
 
-- Whataretheadvantagesanddisadvantagesofbeingafamouschild?
-- Whatcantoday'schildrendotobecomefamous？
-- Whatcanchildrendowiththeirfame?
-- Dopeoplebecomefamousbecauseoftheirtalent?
-- Isiteasytobecomefamousinyourcountry?
-- Doyouwanttobeafamousperson?
+- What are the advantages and disadvantages of being a famous child?
+- What can today's children do to become famous？
+- What can children do with their fame?
+- Do people become famous because of their talent?
+- Is it easy to become famous in your country?
+- Do you want to be a famous person?
 
 # 禁用手机的场合
 
@@ -44,12 +44,12 @@ Describe an occasion when you were not allowed to use your mobile phone.You shou
 
 ## P3
 
-- Howdoyoungandoldpeopleusemobilephonesdifferently?
-- Whatpositiveandnegativeimpactdomobilephoneshaveonfriendship?
-- Isitawasteoftimetotakepictureswithmobilephones?
-- Doyouthinkitisnecessarytohavelawsontheuseofmobilephones?
-- Whatareexamplesofgoodandpoorphonemanners?
-- Howdoestheinternetbenefitpeople?
+- How do young and old people use mobile phones differently?
+- What positive and negative impact do mobile phones have on friendship?
+- Is it a waste of time to take pictures with mobile phones?
+- Do you think it is necessary to have laws on the use of mobile phones?
+- What are examples of good and poor phone manners?
+- How does the internet benefit people?
 
 # 给别人建议
 
@@ -62,12 +62,12 @@ Describe a time when you gave advice to others.You should say:
 
 ## P3
 
-- Shouldpeoplepreparebeforegivingadvice?
-- Isitgoodtoaskadvicefromstrangersonline?
-- Whatarethepersonalitiesofpeoplewhosejobistogiveadvicetoothers?
-- Whataretheproblemsifyouasktoomanypeopleforadvice?
-- Whydosomepeoplethinkitisbettertoaskforadvicefromfriendsthanfrom parents?
-- Whenwouldoldpeopleaskyoungpeopleforadvice?
+- Should people prepare before giving advice?
+- Is it good to ask advice from strangers online?
+- What are the personalities of people whose job is to give advice to others?
+- What are the problems if you ask too many people for advice?
+- Why do some people think it is better to ask for advice from friends than from  parents?
+- When would old people ask young people for advice?
 
 # 想拥有的科技产品
 
@@ -80,12 +80,12 @@ Describe a piece of technology (not a phone) that you would like to own.You shou
 
 ## P3
 
-- Whatarethedifferencesbetweenthetechnologyofthepastandthatoftoday?
-- Whattechnologydoyoungpeopleliketouse?
-- Whatarethedifferencesbetweenonlineandface-to-facecommunication?
-- Doyouthinktechnologyhaschangedthewaypeoplecommunicate?
-- Whatnegativeeffectsdoestechnologyhaveonpeople'srelationships?
-- Whatarethedifferencesbetweenmakingfriendsinreallifeandonline?
+- What are the differences between the technology of the past and that of today?
+- What technology do young people like to use?
+- What are the differences between online and face-to-face communication?
+- Do you think technology has changed the way people communicate?
+- What negative effects does technology have on people's relationships?
+- What are the differences between making friends in real life and online?
 
 # 擅长做计划的人
 
@@ -98,12 +98,12 @@ Describe a person who makes plans a lot and is good at planning.You should say:
 
 ## P3
 
-- Doyouthinkit'simportanttoplanahead?
-- Doyouthinkchildrenshouldplantheirfuturecareers?
-- Shouldchildrenasktheirteachersorparentsforadvicewhenmakingplans?
-- Whatactivitiesdoweneedtoplanahead?
-- Ismakingstudyplanspopularamongyoungpeople?
-- Doyouthinkchoosingacollegemajoriscloselyrelatedtoafuturecareer?
+- Do you think it's important to plan ahead?
+- Do you think children should plan their future careers?
+- Should children ask their teachers or parents for advice when making plans?
+- What activities do we need to plan ahead?
+- Is making study plans popular among young people?
+- Do you think choosing a college major is closely related to a future career?
 
 # 喜欢画画的孩子
 
@@ -116,12 +116,12 @@ Describe a child who loves drawing/painting.You should say:
 
 ## P3
 
-- Whatistherightageforachildtolearndrawing?
-- Whydomostchildrendrawmoreoftenthanadultsdo?
-- Whydosomepeoplevisitgalleriesormuseumsinsteadofviewingartworks online?
-- Doyouthinkgalleriesandmuseumsshouldbefreeofcharge?
-- Howdoartworksinspirepeople?
-- Whatarethedifferencesbetweenreadingabookandvisitingamuseum?
+- What is the right age for a child to learn drawing?
+- Why do most children draw more often than adults do?
+- Why do some people visit galleries or museums instead of viewing artworks  online?
+- Do you think galleries and museums should be free of charge?
+- How do artworks inspire people?
+- What are the differences between reading a book and visiting a museum?
 
 # App/程序
 
@@ -135,12 +135,12 @@ Describe a program or app on your computer or phone.You should say:
 
 ## P3
 
-- Whatarethedifferencesbetweenoldandyoungpeoplewhenusingapps?
-- Whydosomepeoplenotlikeusingapps？
-- Whatappsarepopularinyourcountry?Why?
-- Shouldparentslimittheirchildrenusingcomputerprogramsandcomputer games?Why andhow?
-- Doyouthinkyoungpeoplerelymoreandmoreontheseprograms?
-- Whatdoyouthinkaboutsomecountriesbanningchildrenfromusingsocial media?
+- What are the differences between old and young people when using apps?
+- Why do some people not like using apps？
+- What apps are popular in your country? Why?
+- Should parents limit their children using computer programs and computer  games? Why and how?
+- Do you think young people rely more and more on these programs?
+- What do you think about some countries banning children from using social  media?
 
 # 微笑的场合
 
@@ -153,12 +153,12 @@ Describe an occasion when many people were smiling.You should say:
 
 ## P3
 
-- Doyouthinkpeoplewholiketosmilearemorefriendly?
-- Whydomostpeoplesmileinphotographs？
-- Dowomensmilemorethanmen?Why?
-- Dopeoplesmilemorewhentheyareyoungerorolder?
-- Issmilingimportantinyourculture?
-- Arethereanyoccasionswhenpeopleneedtopretendtosmile?
+- Do you think people who like to smile are more friendly?
+- Why do most people smile in photographs？
+- Do women smile more than men? Why?
+- Do people smile more when they are younger or older?
+- Is smiling important in your culture?
+- Are there any occasions when people need to pretend to smile?
 
 # 为家人骄傲
 
@@ -171,12 +171,12 @@ Describe a time when you felt proud of a family member.You should say:
 
 ## P3
 
-- Whenwouldparentsfeelproudoftheirchildren?
-- Shouldparentsrewardchildren?Whyandhow?
-- Isitgoodtorewardchildrentoooften?Why?
-- Onwhatoccasionswouldadultsbeproudofthemselves?
-- Dorewardshelpachildbecomebetter?
-- Whatdoyouthinkaboutchildrenworkinghardjustforgrades?
+- When would parents feel proud of their children?
+- Should parents reward children? Why and how?
+- Is it good to reward children too often? Why?
+- On what occasions would adults be proud of themselves?
+- Do rewards help a child become better?
+- What do you think about children working hard just for grades?
 
 # 对家庭重要的东西
 
@@ -189,12 +189,12 @@ Describe something important that has been kept in your family for a long time.Y
 
 ## P3
 
-- Whatthingsdofamilieskeepforalongtime?
-- What'sthedifferencebetweenthingsvaluedbypeopleinthepastandtoday?
-- Whatkindsofthingsarekeptinmuseums?
-- What'stheinfluenceoftechnologyonmuseums?
-- Whatarethebenefitsoftechnologyforlearninghistory?
-- Whydopeoplevisitmuseums?
+- What things do families keep for a long time?
+- What's the difference between things valued by people in the past and today?
+- What kinds of things are kept in museums?
+- What's the influence of technology on museums?
+- What are the benefits of technology for learning history?
+- Why do people visit museums?
 
 # 自行车/摩托车/汽车旅行
 
@@ -207,12 +207,12 @@ Describe a bicycle/motorcycle/car trip you would like to go.You should say:
 
 ## P3
 
-- Whichformofvehicleismorepopularinyourcountry,bikes,carsor motorcycles?
-- Doyouthinkairpollutioncomesmostlyfrommobilevehicles?
-- Doyouthinkpeopleneedtochangethewayoftransportationdrasticallyto protecttheenvironment?
-- Howarethetransportationsystemsinurbanareasandruralareasdifferent?
-- Whydomorepeopleownanddriveprivatecarsnow?
-- Whatdoyouthinkofthefutureofelectriccars?
+- Which form of vehicle is more popular in your country, bikes, cars or  motorcycles?
+- Do you think air pollution comes mostly from mobile vehicles?
+- Do you think people need to change the way of transportation drastically to  protect the environment?
+- How are the transportation systems in urban areas and rural areas different?
+- Why do more people own and drive private cars now?
+- What do you think of the future of electric cars?
 
 # 机智解决问题的人
 
@@ -225,12 +225,12 @@ Describe a person who solved a problem in a smart way.You should say:
 
 ## P3
 
-- Doyouthinkchildrenarebornsmartortheylearntobecomesmart?
-- Howdochildrenbecomesmartatschool?
-- Whyaresomepeoplewell-roundedandothersonlygoodatonething?
-- Whydoesmodernsocietyneedtalentsofallkinds?
-- Doyouthinksmartchildrenarehappierthanotherchildren?
-- Isitimportantforschoolstoidentifyanddevelopeachstudent'stalents?
+- Do you think children are born smart or they learn to become smart?
+- How do children become smart at school?
+- Why are some people well-rounded and others only good at one thing?
+- Why does modern society need talents of all kinds?
+- Do you think smart children are happier than other children?
+- Is it important for schools to identify and develop each student's talents?
 
 # 朋友所学
 
@@ -243,12 +243,12 @@ Describe one of your friends who learned something new (not from a teacher).You 
 
 ## P3
 
-- Isitnecessarytokeeplearningaftergraduatingfromschool?
-- Shouldteachersmakelearningintheirclassesfun?
-- Doyouthinktherearetoomanysubjectsforstudentstolearn?
-- Isitbettertofocusonafewsubjectsortolearnmanysubjects?
-- Doyouthinkenterprisesshouldprovidetrainingfortheiremployees?
-- Doyouthinkitisgoodforolderadultstocontinuelearning?
+- Is it necessary to keep learning after graduating from school?
+- Should teachers make learning in their classes fun?
+- Do you think there are too many subjects for students to learn?
+- Is it better to focus on a few subjects or to learn many subjects?
+- Do you think enterprises should provide training for their employees?
+- Do you think it is good for older adults to continue learning?
 
 # 不享受的音乐活动
 
@@ -261,12 +261,12 @@ Describe a music event that you didn't enjoy.You should say:
 
 ## P3
 
-- Whatkindofmusiceventsdopeopleliketoday?
-- Doyouthinkchildrenshouldreceivesomemusicaleducation?
-- Whatarethedifferencesbetweenoldandyoungpeople'smusicpreferences?
-- Whatkindofmusiceventsarethereinyourcountry?
-- Whydomanypeoplelikelisteningtomusicwhiledoingsports?
-- Whatarethedifferencesbetweenlisteningtomusicathomeandatalive concert?
+- What kind of music events do people like today?
+- Do you think children should receive some musical education?
+- What are the differences between old and young people's music preferences?
+- What kind of music events are there in your country?
+- Why do many people like listening to music while doing sports?
+- What are the differences between listening to music at home and at a live  concert?
 
 # 近期观影
 
@@ -279,12 +279,12 @@ Describe a movie you watched and enjoyed recently.You should say:
 
 ## P3
 
-- Whatkindsofmoviesdoyouthinkaresuccessfulinyourcountry?
-- Whatarethefactorsthatmakeasuccessfulmovie?
-- DoChinesepeopleprefertowatchdomesticmoviesorforeignmovies?
-- Doyouthinkonlywell-knowndirectorscancreatethebestmovies?
-- Doyouthinksuccessfulmoviesshouldhavewell-knownactorsoractressesin leadingroles?
-- Whydopeopleprefertowatchmoviesinthecinema?
+- What kinds of movies do you think are successful in your country?
+- What are the factors that make a successful movie?
+- Do Chinese people prefer to watch domestic movies or foreign movies?
+- Do you think only well-known directors can create the best movies?
+- Do you think successful movies should have well-known actors or actresses in  leading roles?
+- Why do people prefer to watch movies in the cinema?
 
 # 有趣的建筑
 
@@ -297,12 +297,12 @@ Describe an interesting building.You should say:
 
 ## P3
 
-- Whattypesofbuildingsarepopularinyourcountry?
-- Isitworthspendingalotofmoneyontheexteriorappearanceofabuilding?
-- Isitmoreimportantforabuildingtolookgoodontheoutsideorontheinside?
-- Whydopeopleliketovisithistoricalsites?
-- Doyouthinkit'sreasonabletochargeanentryfeeforvisitinginteresting buildings?
-- Isitbettertoliveinanewbuildingoranoldone?
+- What types of buildings are popular in your country?
+- Is it worth spending a lot of money on the exterior appearance of a building?
+- Is it more important for a building to look good on the outside or on the inside?
+- Why do people like to visit historical sites?
+- Do you think it's reasonable to charge an entry fee for visiting interesting  buildings?
+- Is it better to live in a new building or an old one?
 
 # 发挥想象力
 
@@ -315,12 +315,12 @@ Describe a time you needed to use your imagination.You should say:
 
 ## P3
 
-- Doyouthinkadultscanhavelotsofimagination?
-- Doyouthinkimaginationisessentialforscientists?
-- Whatkindsofjobsneedimagination?
-- Whatsubjectsarehelpfulforchildren'simagination?
-- Whatgameshelpdevelopchildren'simagination?
-- Howimportantisimaginationtochildren?
+- Do you think adults can have lots of imagination?
+- Do you think imagination is essential for scientists?
+- What kinds of jobs need imagination?
+- What subjects are helpful for children's imagination?
+- What games help develop children's imagination?
+- How important is imagination to children?
 
 # 乐于助人的人
 
@@ -333,12 +333,12 @@ Describe a person who often helps others.You should say:
 
 ## P3
 
-- Shouldchildrenhelptheirparentswithhouseholdchores?
-- Whatkindofhelpdopeopleneedwhenlookingforanewjob?
-- Whoshouldpeopleaskforhelp,colleaguesorfamilymembers?
-- Whatcanchildrendotohelptheirparents?
-- Doyouthinkschoolsshouldteachchildrentodohouseholdchores?
-- Whyareemployeesreluctanttoasktheirmanagersforhelp?
+- Should children help their parents with household chores?
+- What kind of help do people need when looking for a new job?
+- Who should people ask for help, colleagues or family members?
+- What can children do to help their parents?
+- Do you think schools should teach children to do household chores?
+- Why are employees reluctant to ask their managers for help?
 
 # 花费超过预期的物品
 
@@ -351,12 +351,12 @@ Describe an item on which you spent more than expected.You should say:
 
 ## P3
 
-- Doyouoftenbuymorethanyouexpected?
-- Whatdoyouthinkyoungpeoplespendmostoftheirmoneyon?
-- Doyouthinkitisimportanttosavemoney?Why?
-- Dopeoplebuythingstheydon'tneed?
-- Doyouthinkitistherichpeople'sresponsibilitytodonatemoneytopeoplein need?
-- Whatkindofthingsarepeoplehappytopayahighpricefor?
+- Do you often buy more than you expected?
+- What do you think young people spend most of their money on?
+- Do you think it is important to save money? Why?
+- Do people buy things they don't need?
+- Do you think it is the rich people's responsibility to donate money to people in  need?
+- What kind of things are people happy to pay a high price for?
 
 # 鼓励别人做不愿做的事
 
@@ -369,12 +369,12 @@ Describe a time when you encouraged someone to do something that he/she didn't w
 
 ## P3
 
-- Howcanleadersencouragetheiremployees?
-- Whenshouldparentsencouragetheirchildren?
-- Whatkindofencouragementshouldparentsgive?
-- Doyouthinksomepeoplearebetterthanothersatpersuading?
-- Shouldchildrendoeverythingtheirparentsaskthemtodo?
-- Howcanemployersencouragetheirstaff?
+- How can leaders encourage their employees?
+- When should parents encourage their children?
+- What kind of encouragement should parents give?
+- Do you think some people are better than others at persuading?
+- Should children do everything their parents ask them to do?
+- How can employers encourage their staff?
 
 # 想从事的短期海外工作
 
@@ -387,12 +387,12 @@ Describe a short-term job you want to have in a foreign country.You should say:
 
 ## P3
 
-- Whatshort-termjobsdoyoungpeopledoinothercountries?
-- Whatchallengesdoyoungpeoplefacewhenworkingabroad?
-- Whatarethebenefitsofworkingforaninternationalcompany?
-- Whatpersonalskillsarerequiredtoworkinaninternationalcompany?
-- Whatkindofworkcanyoungpeopledoinforeigncountries?
-- Whyaresomepeopleunwillingtoworkinothercountries?
+- What short-term jobs do young people do in other countries?
+- What challenges do young people face when working abroad?
+- What are the benefits of working for an international company?
+- What personal skills are required to work in an international company?
+- What kind of work can young people do in foreign countries?
+- Why are some people unwilling to work in other countries?
 
 # 想再去一次的城市
 
@@ -405,12 +405,12 @@ Describe a city that you have been to and would like to visit again.You should s
 
 ## P3
 
-- What'sthedifferencebetweenthecityandthecountryside?
-- Somepeoplesaylargecitiesaresuitableforoldpeople.Whatdoyouthink?
-- Doyouthinkitispossiblethatallofthepopulationmovetocities?
-- Doyouthinkpeopleinthecountrysidearefriendlierthanpeopleinthecity?
-- Arethereanychangesinyourcity?
-- Whatshouldthegovernmentdotoimprovecitizens’safety?
+- What's the difference between the city and the countryside?
+- Some people say large cities are suitable for old people. What do you think?
+- Do you think it is possible that all of the population move to cities?
+- Do you think people in the countryside are friendlier than people in the city?
+- Are there any changes in your city?
+- What should the government do to improve citizens’ safety?
 
 # 喜欢在家/花园种菜的人
 
@@ -449,8 +449,7 @@ Describe a friend from your childhood. You should say:
 
 # 拥有成功商业的人
 
-Describe a person you know who has a successful business.
-You should say:
+Describe a person you know who has a successful business. You should say:
 
 - Who this person is
 - How you got to know him/her
@@ -469,8 +468,7 @@ You should say:
 
 # 在成功公司工作的人
 
-Describe a person who works in a successful company
-You should say:
+Describe a person who works in a successful company. You should say:
 
 - Who he or she is
 - What he or she does in the company
@@ -485,8 +483,7 @@ You should say:
 
 # 擅长学习和说语言的人
 
-Describe a person who is good at learning and speaking new languages
-You should say:
+Describe a person who is good at learning and speaking new languages. You should say:
 
 - How you got to know him/her
 - How he/she learns a new language
@@ -504,8 +501,7 @@ You should say:
 
 # 遇到困难终成功的人
 
-Describe a person who met difficulties, but succeeded
-You should say
+Describe a person who met difficulties, but succeeded. You should say
 
 - Who this person is
 - What difficulties he met
@@ -518,8 +514,7 @@ You should say
 
 # 想从事医疗行业的人
 
-Describe a person you know who would like to choose a career in the medical field (e.g.a doctor, a nurse)
-You should say:
+Describe a person you know who would like to choose a career in the medical field (e.g.a doctor, a nurse). You should say:
 
 - When you knew him/her
 - When he/she started to think about that
@@ -533,8 +528,7 @@ You should say:
 
 # 喜欢或不喜欢的高建筑
 
-Describe a tall building you like or dislike
-You should say:
+Describe a tall building you like or dislike. You should say:
 
 - Where it is
 - What it is used for
@@ -552,10 +546,9 @@ You should say:
 
 # 去过的无聊地方
 
-Describe a boring place
-You should say:
-Where it is
+Describe a boring place. You should say:
 
+- Where it is
 - Who you went there with
 - What you did there
 - And explain why you think it is a boring place
@@ -571,8 +564,7 @@ Where it is
 
 # 去过的最喜欢的城市
 
-Describe your favorite city that you have visited
-You should say:
+Describe your favorite city that you have visited. You should say:
 
 - Where it is
 - How you knew it
@@ -588,8 +580,7 @@ You should say:
 
 # 推荐的旅行过的地方
 
-Describe a place you have travelled to that you would like to recommend to others
-You should say:
+Describe a place you have travelled to that you would like to recommend to others. You should say:
 
 - What it is
 - Where it is
@@ -606,8 +597,7 @@ You should say:
 
 # 喜欢拜访但不想住的家
 
-Describe a home that you like to visit but do not want to live in
-You should say:
+Describe a home that you like to visit but do not want to live in. You should say:
 
 - Where it is
 - What it is like
@@ -624,8 +614,7 @@ You should say:
 
 # 想有空时去旅游的地方
 
-Describe a place you would like to visit in your free time
-You should say
+Describe a place you would like to visit in your free time. You should say
 
 - Where it is
 - What you will do there
@@ -639,8 +628,7 @@ You should say
 
 # 重要的河/湖
 
-Describe an important river/lake in your country
-You should say
+Describe an important river/lake in your country. You should say
 
 - Where it is located
 - How big/long it is
@@ -658,8 +646,7 @@ You should say
 
 # 别人帮助解决问题
 
-Describe a time when a person did something to help you solve a problem
-You should say:
+Describe a time when a person did something to help you solve a problem. You should say:
 
 - Who the person is
 - What the problem was
@@ -672,26 +659,7 @@ You should say:
 
 # 早起经历
 
-Describe a time when you got up early
-You should say:
-
-- When it was
-- What you did
-- Why you got up early
-- And how you felt about it
-
-## P3
-
-- Do you know anyone who likes to get up early?
-- Why do people get up early?
-- What kinds of occasions need people to arrive early?
-- Why do some people like to stay up late?
-- Is it good to arrive early in any situation?
-
-# 早起经历
-
-Describe a time when you got up early
-You should say:
+Describe a time when you got up early. You should say:
 
 - When it was
 - What you did
@@ -708,8 +676,7 @@ You should say:
 
 # 近期改变的计划
 
-Describe a plan that you had to change recently
-You should say:
+Describe a plan that you had to change recently. You should say:
 
 - When this happened
 - What made you change the plan
@@ -723,13 +690,11 @@ You should say:
 - Why do you think parents still make plans for their children nowadays?
 - How does technology help people make plans?
 - What kind of plans do people often make?
-- Do you think people like the process of making plans more, or the moment of carrying
-  them out?
+- Do you think people like the process of making plans more, or the moment of carrying them out?
 
 # 改变重要想法
 
-Describe a time when you changed an important opinion of yours
-You should say
+Describe a time when you changed an important opinion of yours. You should say
 
 - When you changed your opinion
 - What the original opinion was
@@ -745,10 +710,9 @@ You should say
 
 # 在团队中工作
 
-Describe a time when you worked in a group
-You should say:
-What you did
+Describe a time when you worked in a group. You should say:
 
+- What you did
 - Who you worked with
 - What problems you faced
 - And explain why you worked in the group
@@ -764,8 +728,7 @@ What you did
 
 # 重要决定
 
-Describe an important decision that you made
-You should say:
+Describe an important decision that you made. You should say:
 
 - What the decision was
 - How you made your decision
@@ -783,8 +746,7 @@ You should say:
 
 # 喜欢的现场/直播体育赛事
 
-Describe a live sports event you watched and liked
-You should say:
+Describe a live sports event you watched and liked.You should say:
 
 - What it was
 - When and where you watched it
@@ -802,8 +764,7 @@ You should say:
 
 # 电子设备问题
 
-Describe a time when you had a problem with using an electronic device
-You should say:
+Describe a time when you had a problem with using an electronic device. You should say:
 
 - When it happened
 - Where it happened
@@ -817,8 +778,7 @@ You should say:
 
 # 遇到的科技问题
 
-Describe a challenging technological problem you faced
-You should say:
+Describe a challenging technological problem you faced. You should say:
 
 - What the problem was
 - When and where you faced it
@@ -836,8 +796,7 @@ You should say:
 
 # 很久没收到回复的信息
 
-Describe a time when you sent a message or an email to someone but received no reply for a long time
-You should say
+Describe a time when you sent a message or an email to someone but received no reply for a long time. You should say
 
 - Who you sent it to
 - What the message/email was about
@@ -854,8 +813,7 @@ You should say
 
 # 花费很少的外出日
 
-Describe a special day out that cost you little money/didn’t cost you much
-You should say:
+Describe a special day out that cost you little money/didn’t cost you much. You should say:
 
 - When the day was
 - Where you went
@@ -871,8 +829,7 @@ You should say:
 
 # 交通拥堵
 
-Describe a time when you were stuck in a traffic jam for a very long time
-You should say
+Describe a time when you were stuck in a traffic jam for a very long time. You should say
 
 - When it happened
 - Where you were stuck
@@ -890,8 +847,7 @@ You should say
 
 # 最近看过的电视/网络节目
 
-Describe a TV show/online program you have watched recently
-You should say:
+Describe a TV show/online program you have watched recently. You should say:
 
 - What it is
 - What it is about
@@ -907,8 +863,7 @@ You should say:
 
 # 特别场合的食物
 
-Describe a food that people eat on special occasions/events
-You should say:
+Describe a food that people eat on special occasions/events. You should say:
 
 - What it is
 - What the special event/occasion is
@@ -925,8 +880,7 @@ You should say:
 
 # 收到特殊蛋糕
 
-Describe a special cake you received from others
-You should say:
+Describe a special cake you received from others. You should say:
 
 - When it happened
 - Where it happened
@@ -943,8 +897,7 @@ You should say:
 
 # 想颁布的新法律
 
-Describe a new law you would like to introduce in your country
-You should say:
+Describe a new law you would like to introduce in your country. You should say:
 
 - What law it is
 - What changes this law brings
@@ -963,8 +916,7 @@ You should say:
 
 # 保护环境的法律
 
-Describe a law on environmental protection
-You should say
+Describe a law on environmental protection. You should say
 
 - What it is
 - How you first learned about it
@@ -982,8 +934,7 @@ You should say
 
 # 有趣视频
 
-Describe an interesting video
-You should say:
+Describe an interesting video. You should say:
 
 - When and where you watched it
 - What it is about
@@ -999,8 +950,7 @@ You should say:
 
 # 名人出演的广告
 
-Describe an advertisement with a famous person in it
-You should say:
+Describe an advertisement with a famous person in it. You should say:
 
 - Who the person is
 - Where you can see it
@@ -1018,8 +968,7 @@ You should say:
 
 # 包含动物的故事或书
 
-Describe a story/book with animals in it
-You should say:
+Describe a story/book with animals in it. You should say:
 
 - What animals are in it
 - What the story/book is about
@@ -1037,8 +986,7 @@ You should say:
 
 # 长久目标/抱负
 
-Describe a long-term goal/ambition you would like to achieve
-You should say
+Describe a long-term goal/ambition you would like to achieve. You should say
 
 - How long you have had this go/ambition
 - What it is

@@ -88,6 +88,9 @@
                 <button v-if="record.subject === 'reading' || record.subject === 'listening'" class="action-btn ghost-btn" type="button" @click="viewExplanation(record)" style="padding: 4px 8px; font-size: 0.82rem;">
                   查看解析
                 </button>
+                <button v-if="record.subject === 'reading'" class="action-btn ghost-btn" type="button" @click="showReadingReviewMarkdown(record)" style="padding: 4px 8px; font-size: 0.82rem;">
+                  复盘笔记
+                </button>
                 <button class="action-btn ghost-btn delete-btn" type="button" @click="removeRecord(record)" style="padding: 4px 8px; font-size: 0.82rem;">
                   删除
                 </button>
@@ -122,6 +125,43 @@
         </button>
       </div>
     </div>
+
+    <Teleport to="body">
+      <div
+        v-if="reviewExport.visible"
+        class="review-export-overlay"
+        role="presentation"
+        @click.self="closeReviewMarkdown"
+      >
+        <section class="review-export-dialog" role="dialog" aria-modal="true" aria-labelledby="review-export-title">
+          <div class="review-export-header">
+            <div>
+              <p class="eyebrow">Review Notes</p>
+              <h3 id="review-export-title">{{ reviewExport.title }}</h3>
+              <p>{{ reviewExport.subtitle }}</p>
+            </div>
+            <div class="review-export-actions">
+              <button class="ghost-btn" type="button" @click="copyReviewMarkdown" :disabled="!reviewExport.markdown">
+                {{ reviewExport.copied ? '已复制' : '复制 Markdown' }}
+              </button>
+              <button class="ghost-btn" type="button" @click="closeReviewMarkdown">
+                关闭
+              </button>
+            </div>
+          </div>
+          <div v-if="reviewExport.error" class="review-export-error">
+            {{ reviewExport.error }}
+          </div>
+          <textarea
+            v-else
+            class="review-export-textarea"
+            :value="reviewExport.markdown"
+            readonly
+            spellcheck="false"
+          ></textarea>
+        </section>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -130,6 +170,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { resolveRouteFromRecord } from '../utils/examNavigation.js'
 import { getHistoryInsights } from '../utils/historyInsights.js'
+import { isReadingAnswerCorrect } from '../utils/readingAnswer.js'
 import { WRITING_FEEDBACK_UPDATED_EVENT, getFeedbackList } from '../utils/writingFeedback.js'
 import { buildWritingHistoryAction } from '../utils/writingProgress.js'
 import { saveReadingDraftState } from '../utils/readingDraftState.js'
@@ -146,6 +187,22 @@ const records = ref([])
 const feedbackList = ref([])
 const activeFilter = ref('all')
 const isDev = import.meta.env.DEV
+const readingExamModules = import.meta.glob('../generated/reading-exams/*.js')
+const mockMapping = {
+  'reading-p1-70': 'p1-low-70',
+  'reading-p3-180': 'p3-high-180',
+  'reading-p2-141': 'p2-high-141',
+  'reading-p1-171': 'p1-high-171',
+}
+const reviewExport = ref({
+  visible: false,
+  recordKey: '',
+  title: '',
+  subtitle: '',
+  markdown: '',
+  error: '',
+  copied: false,
+})
 
 const filters = [
   { value: 'all', label: '全部' },
@@ -281,17 +338,333 @@ function goInsight(to) {
   router.push(to)
 }
 
+function getReadingExamCache() {
+  if (typeof window === 'undefined') return {}
+  window.__READING_EXAM_CACHE__ ||= {}
+  return window.__READING_EXAM_CACHE__
+}
+
+function normalizeReadingExamPayload(payload) {
+  if (!payload) return payload
+
+  const introHtml = payload.meta?.questionIntroHtml || ''
+  const groups = Array.isArray(payload.questionGroups) ? payload.questionGroups : []
+
+  for (const group of groups) {
+    if (!group?.bodyHtml && (group?.leadHtml || introHtml)) {
+      group.bodyHtml = group.leadHtml || introHtml
+    }
+  }
+
+  if (!groups.length && introHtml) {
+    payload.questionGroups = [{
+      groupId: 'question-intro',
+      kind: 'html',
+      questionIds: payload.questionOrder || [],
+      bodyHtml: introHtml,
+    }]
+  }
+
+  return payload
+}
+
+async function loadReadingExamForReview(examId) {
+  const resolvedExamId = mockMapping[examId] || examId
+  const examCache = getReadingExamCache()
+  if (examCache[resolvedExamId] || examCache[examId]) {
+    return normalizeReadingExamPayload(examCache[resolvedExamId] || examCache[examId])
+  }
+
+  window.__READING_EXAM_DATA__ = {
+    register: (id, payload) => {
+      examCache[id] = normalizeReadingExamPayload(payload)
+    },
+  }
+
+  const loadModule = readingExamModules[`../generated/reading-exams/${resolvedExamId}.js`]
+  if (!loadModule) {
+    throw new Error(`未找到阅读题库：${examId}`)
+  }
+
+  await loadModule()
+  const loadedPayload = examCache[resolvedExamId] || examCache[examId]
+  if (!loadedPayload) {
+    throw new Error(`阅读题库加载失败：${examId}`)
+  }
+  return normalizeReadingExamPayload(loadedPayload)
+}
+
+function parseHtml(html = '') {
+  if (typeof DOMParser === 'undefined') return null
+  return new DOMParser().parseFromString(`<main>${html}</main>`, 'text/html')
+}
+
+function normalizeText(value = '') {
+  return String(value)
+    .replace(/\u00a0/g, ' ')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim()
+}
+
+function htmlToText(html = '') {
+  const doc = parseHtml(html)
+  if (!doc) return normalizeText(html.replace(/<[^>]+>/g, ' '))
+  doc.querySelectorAll('script, style, input, button, select, textarea').forEach((node) => node.remove())
+  doc.querySelectorAll('br').forEach((node) => node.replaceWith('\n'))
+  doc.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, div').forEach((node) => {
+    node.appendChild(doc.createTextNode('\n'))
+  })
+  return normalizeText(doc.body.textContent || '')
+}
+
+function getPassageMarkdown(examData) {
+  const blocks = examData?.passage?.blocks || []
+  return blocks
+    .map((block) => htmlToText(block.html || block.text || ''))
+    .filter(Boolean)
+    .join('\n\n')
+}
+
+function getSavedAnswerFromHtml(answers, qId) {
+  const html = `${answers?.leftPaneHtml || ''}\n${answers?.rightPaneHtml || ''}`
+  const doc = parseHtml(html)
+  const target = doc?.querySelector(`[data-question="${qId}"], input[name="${qId}"], textarea[name="${qId}"], select[name="${qId}"]`)
+  if (!target) return ''
+
+  const droppedItem = target.querySelector('.drag-item')
+  if (droppedItem) {
+    return droppedItem.dataset.heading || droppedItem.dataset.option || normalizeText(droppedItem.textContent || '')
+  }
+
+  const checkedInput = target.querySelector('input[type="radio"]:checked')
+  if (checkedInput) return checkedInput.value
+
+  const input = target.querySelector('input, textarea')
+  if (input) return input.value || ''
+
+  if (target.matches?.('input, textarea, select')) {
+    if (target.type === 'radio' || target.type === 'checkbox') return target.checked ? target.value : ''
+    return target.value || ''
+  }
+
+  return ''
+}
+
+function getSavedAnswer(record, qId) {
+  const answers = record.answers || {}
+  return answers.textAnswers?.[qId]
+    || answers.radioAnswers?.[qId]
+    || getSavedAnswerFromHtml(answers, qId)
+    || '（未作答）'
+}
+
+function findQuestionTextInHtml(html, qId, displayNumber, questionDisplayMap = {}) {
+  const doc = parseHtml(html)
+  if (!doc) return ''
+
+  const directTarget = doc.querySelector(`[data-question="${qId}"], input[name="${qId}"], textarea[name="${qId}"], select[name="${qId}"]`)
+  const questionContainer = directTarget?.closest('p, li, tr, .summary-text, .question-item, .match-question-item, .paragraph-wrapper')
+  const directText = elementToReviewText(questionContainer || directTarget, doc, questionDisplayMap)
+  if (directText) return directText
+
+  const numberPattern = new RegExp(`(^|\\s)${String(displayNumber).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s|\\.|\\)|$)`)
+  const textNodes = Array.from(doc.body.querySelectorAll('p, li, div, tr'))
+  const match = textNodes.find((node) => numberPattern.test(normalizeText(node.textContent || '')))
+  return elementToReviewText(match, doc, questionDisplayMap)
+}
+
+function elementToReviewText(element, doc, questionDisplayMap = {}) {
+  if (!element) return ''
+  const clone = element.cloneNode(true)
+
+  clone.querySelectorAll('input, textarea, select, [data-question]').forEach((node) => {
+    const qId = node.getAttribute('name') || node.getAttribute('data-question') || ''
+    const displayNumber = questionDisplayMap[qId] || qId.replace(/^q/i, '') || '空'
+    const placeholder = doc.createTextNode(` [题${displayNumber}] `)
+    node.replaceWith(placeholder)
+  })
+
+  return normalizeText(clone.textContent || '')
+}
+
+function getQuestionText(examData, qId) {
+  const displayNumber = examData?.questionDisplayMap?.[qId] || qId.replace(/^q/i, '')
+  const groups = examData?.questionGroups || []
+  const group = groups.find((item) => item.questionIds?.includes(qId))
+  const groupHtml = `${group?.leadHtml || ''}\n${group?.bodyHtml || ''}`
+  const passageHtml = (examData?.passage?.blocks || []).map((block) => block.html || '').join('\n')
+  const questionText = findQuestionTextInHtml(groupHtml, qId, displayNumber, examData?.questionDisplayMap || {})
+    || findQuestionTextInHtml(passageHtml, qId, displayNumber, examData?.questionDisplayMap || {})
+  const groupText = htmlToText(groupHtml)
+
+  if (questionText) return questionText
+  if (groupText) return `题组说明：${groupText}`
+  return `Question ${displayNumber}`
+}
+
+function buildReadingReviewMarkdown(record, examData) {
+  const incorrectQuestionIds = getIncorrectReadingQuestionIds(record, examData)
+  const lines = [
+    '# 原文',
+    '',
+    getPassageMarkdown(examData) || '（未找到原文）',
+    '',
+  ]
+
+  if (!incorrectQuestionIds.length) {
+    lines.push('本次记录没有错题。')
+    return lines.join('\n').trimEnd()
+  }
+
+  for (const qId of incorrectQuestionIds) {
+    const displayNumber = examData?.questionDisplayMap?.[qId] || qId.replace(/^q/i, '')
+    lines.push(
+      `# 题目${displayNumber}`,
+      '',
+      getQuestionText(examData, qId),
+      '',
+      '## 我的答案',
+      '',
+      String(getSavedAnswer(record, qId)),
+      '',
+      '## 我的思路',
+      '',
+      '',
+      '## 正确答案',
+      '',
+      String(examData?.answerKey?.[qId] ?? '（无答案）'),
+      '',
+    )
+  }
+
+  return lines.join('\n').replace(/\n{4,}/g, '\n\n\n').trimEnd()
+}
+
+function getIncorrectReadingQuestionIds(record, examData) {
+  const questionOrder = examData?.questionOrder || []
+  const gradingResult = record.answers?.gradingResult || {}
+  const readingOverrides = record.answers?.readingOverrides || {}
+  const hasGradingResult = Object.keys(gradingResult).length > 0
+
+  return questionOrder.filter((qId) => {
+    if (readingOverrides[qId]) return false
+
+    if (hasGradingResult) {
+      return gradingResult[qId] === false
+    }
+
+    const userAnswer = getSavedAnswer(record, qId)
+    const correctAnswer = examData?.answerKey?.[qId]
+    if (!correctAnswer || userAnswer === '（未作答）') return true
+    return !isReadingAnswerCorrect(userAnswer, correctAnswer)
+  })
+}
+
+async function showReadingReviewMarkdown(record) {
+  const recordKey = `${record.timestamp}-${record.examId}`
+  reviewExport.value = {
+    visible: true,
+    recordKey,
+    title: record.title || '阅读复盘笔记',
+    subtitle: '正在生成 Markdown...',
+    markdown: '',
+    error: '',
+    copied: false,
+  }
+
+  try {
+    const examData = await loadReadingExamForReview(record.examId)
+    reviewExport.value = {
+      visible: true,
+      recordKey,
+      title: record.title || examData?.meta?.title || '阅读复盘笔记',
+      subtitle: `${record.part || examData?.meta?.category || 'Reading'} · ${record.examId}`,
+      markdown: buildReadingReviewMarkdown(record, examData),
+      error: '',
+      copied: false,
+    }
+  } catch (error) {
+    reviewExport.value = {
+      visible: true,
+      recordKey,
+      title: record.title || '阅读复盘笔记',
+      subtitle: record.examId || '',
+      markdown: '',
+      error: error?.message || '复盘笔记生成失败',
+      copied: false,
+    }
+  }
+}
+
+function closeReviewMarkdown() {
+  reviewExport.value = {
+    visible: false,
+    recordKey: '',
+    title: '',
+    subtitle: '',
+    markdown: '',
+    error: '',
+    copied: false,
+  }
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text)
+    return
+  }
+
+  const textarea = document.createElement('textarea')
+  textarea.value = text
+  textarea.setAttribute('readonly', '')
+  textarea.style.position = 'fixed'
+  textarea.style.top = '-9999px'
+  document.body.appendChild(textarea)
+  textarea.select()
+  document.execCommand('copy')
+  document.body.removeChild(textarea)
+}
+
+async function copyReviewMarkdown() {
+  if (!reviewExport.value.markdown) return
+  try {
+    await copyText(reviewExport.value.markdown)
+    reviewExport.value = { ...reviewExport.value, copied: true }
+    window.setTimeout(() => {
+      if (reviewExport.value.markdown) {
+        reviewExport.value = { ...reviewExport.value, copied: false }
+      }
+    }, 1600)
+  } catch (error) {
+    reviewExport.value = {
+      ...reviewExport.value,
+      copied: false,
+      error: '复制失败，请手动选中内容复制。',
+    }
+  }
+}
+
+function handleHistoryKeydown(event) {
+  if (event.key === 'Escape' && reviewExport.value.visible) {
+    closeReviewMarkdown()
+  }
+}
+
 onMounted(() => {
   refreshHistory()
   window.addEventListener('storage', refreshHistory)
   window.addEventListener(EXAM_HISTORY_UPDATED_EVENT, refreshHistory)
   window.addEventListener(WRITING_FEEDBACK_UPDATED_EVENT, refreshHistory)
+  window.addEventListener('keydown', handleHistoryKeydown)
 })
 
 onUnmounted(() => {
   window.removeEventListener('storage', refreshHistory)
   window.removeEventListener(EXAM_HISTORY_UPDATED_EVENT, refreshHistory)
   window.removeEventListener(WRITING_FEEDBACK_UPDATED_EVENT, refreshHistory)
+  window.removeEventListener('keydown', handleHistoryKeydown)
 })
 </script>
 
@@ -446,6 +819,78 @@ onUnmounted(() => {
   background: rgba(220, 53, 69, 0.08);
 }
 
+:global(.review-export-overlay) {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(15, 23, 42, 0.42);
+}
+
+:global(.review-export-dialog) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(1040px, 100%);
+  max-height: min(820px, calc(100vh - 56px));
+  padding: 22px;
+  border: 1px solid rgba(226, 232, 240, 0.92);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+}
+
+:global(.review-export-header) {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+:global(.review-export-header h3) {
+  margin: 4px 0 6px;
+  color: var(--text);
+  font-size: 1.12rem;
+}
+
+:global(.review-export-header p:last-child) {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+:global(.review-export-actions) {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+:global(.review-export-textarea) {
+  width: 100%;
+  min-height: 0;
+  height: min(620px, calc(100vh - 210px));
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f8fafc;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  resize: none;
+}
+
+:global(.review-export-error) {
+  padding: 12px 14px;
+  border: 1px solid rgba(220, 53, 69, 0.24);
+  border-radius: 8px;
+  color: var(--danger, #dc3545);
+  background: rgba(220, 53, 69, 0.08);
+}
+
 @media (max-width: 860px) {
   .history-insight-card {
     flex-direction: column;
@@ -454,6 +899,33 @@ onUnmounted(() => {
 
   .history-insight-card .primary-btn {
     width: 100%;
+  }
+
+  :global(.review-export-overlay) {
+    padding: 14px;
+    align-items: stretch;
+  }
+
+  :global(.review-export-dialog) {
+    max-height: calc(100vh - 28px);
+    padding: 16px;
+  }
+
+  :global(.review-export-header) {
+    flex-direction: column;
+  }
+
+  :global(.review-export-actions),
+  :global(.review-export-actions .ghost-btn) {
+    width: 100%;
+  }
+
+  :global(.review-export-actions) {
+    flex-direction: column;
+  }
+
+  :global(.review-export-textarea) {
+    height: calc(100vh - 260px);
   }
 }
 </style>
